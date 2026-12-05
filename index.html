@@ -1690,7 +1690,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>© 2026 MeghNin. All rights reserved. | This website created & developed by 
+                <p>© 2024 MeghNin. All rights reserved. | This website created & developed by 
                     <a href="https://www.facebook.com/li.kh.un.675769" target="_blank" rel="noopener" style="color:#0d9488; font-weight:600;">Likhun</a>
                 </p>
             </div>
@@ -1710,6 +1710,11 @@
                 <h2 class="auth-title">রেজিস্টার করুন</h2>
                 <p class="auth-subtitle">MeghNin-এ আপনার অ্যাকাউন্ট তৈরি করুন</p>
                 <div class="auth-error" id="regError"></div>
+                <button type="button" class="btn-google" id="googleRegisterBtn">
+                    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.73 7.18l7.64 5.93c4.46-4.12 7.13-10.2 7.13-17.58z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.87l-7.64-5.93c-2.12 1.45-4.84 2.3-8.27 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                    Google দিয়ে রেজিস্টার করুন
+                </button>
+                <div class="divider"><span>অথবা ইমেইল দিয়ে রেজিস্টার করুন</span></div>
                 <form class="auth-form" id="registerForm" novalidate>
                     <div class="form-group">
                         <label for="regName">আপনার নাম <span>*</span></label>
@@ -1753,6 +1758,11 @@
                 <h2 class="auth-title">লগইন করুন</h2>
                 <p class="auth-subtitle">আপনার MeghNin অ্যাকাউন্টে প্রবেশ করুন</p>
                 <div class="auth-error" id="loginError"></div>
+                <button type="button" class="btn-google" id="googleLoginBtn">
+                    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.73 7.18l7.64 5.93c4.46-4.12 7.13-10.2 7.13-17.58z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.87l-7.64-5.93c-2.12 1.45-4.84 2.3-8.27 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                    Google দিয়ে লগইন করুন
+                </button>
+                <div class="divider"><span>অথবা ইমেইল দিয়ে লগইন করুন</span></div>
                 <form class="auth-form" id="loginForm" novalidate>
                     <div class="form-group">
                         <label for="loginEmail">ইমেইল <span>*</span></label>
@@ -2222,7 +2232,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getDatabase, ref, set, get, child, update, push, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAcNP6lvA9hiigmbnDttT3Yi6S7QhCKkfA",
@@ -2237,6 +2247,8 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
         const auth = getAuth(app);
+        const googleProvider = new GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: 'select_account' });
 
         // Current user state
         let currentUser = null;
@@ -2680,6 +2692,80 @@
             if (score <= 1) pwHint.textContent = 'দুর্বল পাসওয়ার্ড';
             else if (score <= 3) pwHint.textContent = 'মাঝারি পাসওয়ার্ড';
             else pwHint.textContent = 'শক্তিশালী পাসওয়ার্ড ✓';
+        });
+
+        // GOOGLE SIGN-IN (shared by Google registration and login buttons)
+        async function handleGoogleSignIn(errorId, buttonId) {
+            const errEl = document.getElementById(errorId);
+            const btn = document.getElementById(buttonId);
+            const originalText = btn.textContent.trim();
+            errEl.classList.remove('show');
+            btn.disabled = true;
+            btn.textContent = 'Google-এর সঙ্গে সংযোগ হচ্ছে...';
+
+            try {
+                const result = await signInWithPopup(auth, googleProvider);
+                const user = result.user;
+                const userRef = ref(db, 'users/' + user.uid);
+                const snap = await get(userRef);
+                const existing = snap.exists() ? snap.val() : null;
+                const name = (existing && existing.name) || user.displayName || user.email?.split('@')[0] || 'User';
+                const now = Date.now();
+
+                if (existing) {
+                    // Preserve existing phone, plan, and other account data.
+                    await update(userRef, {
+                        name,
+                        email: user.email || existing.email || '',
+                        photoURL: user.photoURL || existing.photoURL || '',
+                        authProvider: 'google',
+                        lastLoginAt: now
+                    });
+                } else {
+                    await set(userRef, {
+                        name,
+                        email: user.email || '',
+                        phone: user.phoneNumber || '',
+                        photoURL: user.photoURL || '',
+                        plan: 'free',
+                        authProvider: 'google',
+                        createdAt: now,
+                        lastLoginAt: now
+                    });
+                }
+
+                currentUser = user;
+                currentUserName = name;
+                openDashboard(name);
+            } catch (err) {
+                console.error('Google Authentication Error:', err);
+                let msg = 'Google দিয়ে প্রবেশ করা যায়নি। আবার চেষ্টা করুন।';
+                if (err.code === 'auth/unauthorized-domain') {
+                    msg = 'এই ওয়েবসাইটের ডোমেইন Firebase Authorized Domains-এ যোগ করুন।';
+                } else if (err.code === 'auth/popup-blocked') {
+                    msg = 'ব্রাউজারে Popup অনুমতি দিন, তারপর আবার চেষ্টা করুন।';
+                } else if (err.code === 'auth/popup-closed-by-user') {
+                    msg = 'Google Login সম্পন্ন হওয়ার আগে উইন্ডো বন্ধ করা হয়েছে।';
+                } else if (err.code === 'auth/account-exists-with-different-credential') {
+                    msg = 'এই ইমেইলে আগে অন্য পদ্ধতিতে অ্যাকাউন্ট তৈরি হয়েছে। আগে সেই পদ্ধতিতে লগইন করুন।';
+                } else if (err.code === 'auth/network-request-failed') {
+                    msg = 'ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
+                } else if (err.message) {
+                    msg = err.message;
+                }
+                errEl.textContent = msg;
+                errEl.classList.add('show');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        }
+
+        document.getElementById('googleRegisterBtn').addEventListener('click', () => {
+            handleGoogleSignIn('regError', 'googleRegisterBtn');
+        });
+        document.getElementById('googleLoginBtn').addEventListener('click', () => {
+            handleGoogleSignIn('loginError', 'googleLoginBtn');
         });
 
         // REGISTER SUBMIT
