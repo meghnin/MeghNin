@@ -3065,6 +3065,9 @@
                     owner: currentUser.uid,
                     ownerName: currentUserName,
                     createdAt: Date.now(),
+                    lastUpdatedAt: Date.now(),
+                    updateCount: 0,
+                    isPublished: true,
                     paid: false,
                     plan: 'free-trial'
                 });
@@ -3420,6 +3423,13 @@
                     get(child(ref(db), 'sites/' + siteId)).then(snap => {
                         if (snap.exists()) {
                             const data = snap.val();
+                            if (data.isPublished === false || data.status === 'unpublished') {
+                                document.open();
+                                document.write('<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Website Unavailable</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1220;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:24px"><main><h1>এই ওয়েবসাইটটি বর্তমানে প্রকাশিত নয়</h1><p>ওয়েবসাইটের মালিক বা MeghNin প্রশাসকের সঙ্গে যোগাযোগ করুন।</p></main></body></html>');
+                                document.close();
+                                return;
+                            }
+                            if (!data.html) { alert('এই সাইটে প্রদর্শনের মতো HTML পাওয়া যায়নি।'); return; }
                             document.open();
                             document.write(data.html);
                             document.close();
