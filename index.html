@@ -1,0 +1,3353 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeghNin - Web Hosting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            background-color: #fafbfc;
+            color: #1a202c;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        a { text-decoration: none; color: inherit; }
+
+        #cloudCanvas {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999;
+        }
+
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+        /* ===== Header ===== */
+        .site-header {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .header-container {
+            display: flex; align-items: center; justify-content: space-between;
+            height: 72px; max-width: 1200px; margin: 0 auto; padding: 0 24px;
+        }
+        .brand {
+            display: flex; align-items: center; gap: 8px;
+            font-weight: 700; font-size: 1.2rem; color: #0f172a;
+        }
+        .brand-logo { height: 32px; width: auto; }
+        .nav-links {
+            display: flex; gap: 28px; align-items: center;
+            font-size: 0.9rem; font-weight: 500; color: #475569;
+        }
+        .nav-links a { transition: color 0.2s; position: relative; }
+        .nav-links a:hover { color: #0f172a; }
+        .nav-links a::after {
+            content: ''; position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: #0f766e; transition: width 0.25s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        
+        .btn-teal {
+            background: #0f766e; color: #fff;
+            padding: 10px 20px; border-radius: 6px;
+            font-size: 0.9rem; font-weight: 600;
+            transition: background 0.2s, transform 0.15s;
+            cursor: pointer; border: none; font-family: inherit;
+        }
+        .btn-teal:hover { background: #115e59; transform: translateY(-1px); }
+
+        .btn-outline-teal {
+            background: transparent; border: 1px solid #cbd5e1;
+            padding: 10px 20px; border-radius: 6px;
+            font-size: 0.9rem; font-weight: 600;
+            color: #334155; transition: all 0.2s;
+            cursor: pointer; font-family: inherit;
+        }
+        .btn-outline-teal:hover { border-color: #94a3b8; background: #f8fafc; transform: translateY(-1px); }
+
+        .btn-dashboard {
+            background: transparent;
+            border: 1.5px solid #0f766e;
+            color: #0f766e;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-dashboard:hover {
+            background: #0f766e;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            padding: 80px 0 60px;
+            background: linear-gradient(180deg, #f0fdfa 0%, #fafbfc 100%);
+            position: relative;
+        }
+        .hero-content {
+            display: flex; align-items: flex-start; gap: 60px;
+            justify-content: space-between;
+        }
+        .hero-text { flex: 1; max-width: 550px; }
+        .hero-badge {
+            display: inline-block; background: #fff;
+            border: 1px solid #e2e8f0;
+            padding: 4px 12px; border-radius: 20px;
+            font-size: 0.75rem; font-weight: 600; color: #0f766e;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .hero h1 {
+            font-size: 3rem; font-weight: 700;
+            line-height: 1.2; margin-bottom: 20px;
+            color: #0f172a;
+        }
+        .hero p { font-size: 1.05rem; color: #475569; margin-bottom: 32px; }
+        .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+
+        .hero-code-box {
+            background: #fff; border: 1px solid #e2e8f0;
+            border-radius: 12px; padding: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            flex: 1; max-width: 400px;
+        }
+        .code-header {
+            display: flex; align-items: center; gap: 8px;
+            margin-bottom: 20px;
+            background: #f8fafc; padding: 10px 12px;
+            border-radius: 6px; font-size: 0.8rem;
+            color: #64748b; font-family: monospace;
+        }
+        .code-dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; }
+        .code-list { list-style: none; }
+        .code-list li {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 0.85rem; color: #475569; margin-bottom: 14px;
+        }
+        .code-list li::before { content: '✓'; color: #0d9488; font-weight: bold; font-size: 1rem; }
+
+        /* ===== Sections common ===== */
+        .section-features, .section-pricing, .section-faq {
+            padding: 80px 0; text-align: center; scroll-margin-top: 80px;
+        }
+        .section-why {
+            padding: 80px 0; background: #fff; text-align: center;
+            border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+            scroll-margin-top: 80px;
+        }
+        .section-title {
+            font-size: 2rem; font-weight: 700;
+            margin-bottom: 12px; color: #0f172a;
+        }
+        .section-subtitle { color: #64748b; font-size: 1rem; margin-bottom: 48px; }
+
+        .features-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 20px; text-align: left;
+        }
+        .feature-card {
+            background: #fff; border: 1px solid #e2e8f0;
+            border-radius: 12px; padding: 24px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .feature-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.04); }
+        .feature-icon {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; margin-bottom: 16px;
+        }
+        .feature-icon.teal { background: #ccfbf1; color: #0f766e; }
+        .feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; color: #0f172a; }
+        .feature-card p { font-size: 0.85rem; color: #64748b; line-height: 1.5; }
+
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: left; }
+        .why-card {
+            background: #f8fafc; border: 1px solid #e2e8f0;
+            border-radius: 12px; padding: 24px;
+        }
+        .why-icon {
+            width: 36px; height: 36px; background: #fff;
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; margin-bottom: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .why-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: #0f172a; }
+        .why-card p { font-size: 0.85rem; color: #64748b; }
+
+        /* ===== Pricing ===== */
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 20px; align-items: stretch;
+            max-width: 1180px; margin: 0 auto;
+        }
+        .pricing-card {
+            background: #fff; border: 1px solid #e2e8f0;
+            border-radius: 16px; padding: 28px 20px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex; flex-direction: column;
+            cursor: pointer; position: relative;
+        }
+        .pricing-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
+            border-color: #0f766e;
+        }
+        .pricing-card.selected {
+            border: 2px solid #0f766e;
+            box-shadow: 0 10px 30px rgba(15, 118, 110, 0.15);
+            transform: scale(1.04); z-index: 2;
+            background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 30%);
+        }
+        .pricing-card.selected:hover { transform: scale(1.04) translateY(-6px); }
+        .pricing-card.selected h3 { color: #0f766e; }
+
+        .pop-badge {
+            position: absolute; top: -12px; left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #fff; font-size: 0.7rem; font-weight: 700;
+            padding: 5px 14px; border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35);
+            white-space: nowrap; display: none;
+        }
+        .pricing-card.featured .pop-badge { display: block; }
+        .pricing-card.selected .pop-badge { display: none; }
+
+        .selected-check {
+            position: absolute; top: 12px; right: 12px;
+            width: 22px; height: 22px; border-radius: 50%;
+            background: #0f766e; color: #fff;
+            display: none; align-items: center; justify-content: center;
+            font-size: 0.75rem; font-weight: 700;
+            animation: checkPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .pricing-card.selected .selected-check { display: flex; }
+        @keyframes checkPop {
+            0% { transform: scale(0) rotate(-45deg); }
+            60% { transform: scale(1.2) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .pricing-card h3 {
+            font-size: 1rem; font-weight: 600;
+            color: #475569; margin-bottom: 12px;
+            transition: color 0.3s;
+        }
+        .price {
+            font-size: 2.4rem; font-weight: 800;
+            color: #0f766e; margin-bottom: 4px; line-height: 1.1;
+        }
+        .price span { font-size: 1rem; font-weight: 500; color: #64748b; }
+        .price-desc {
+            font-size: 0.8rem; color: #64748b;
+            margin-bottom: 20px; padding-bottom: 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .pricing-features {
+            list-style: none; text-align: left;
+            margin-bottom: 24px; flex-grow: 1;
+        }
+        .pricing-features li {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 0.82rem; color: #475569; margin-bottom: 10px;
+        }
+        .pricing-features li::before {
+            content: '✓'; color: #0d9488; font-weight: bold; flex-shrink: 0;
+        }
+        .btn-pricing {
+            display: block; width: 100%;
+            background: #0f766e; color: #fff;
+            padding: 12px; border-radius: 8px;
+            font-size: 0.9rem; font-weight: 600;
+            transition: background 0.2s;
+            border: none; cursor: pointer;
+            font-family: inherit; margin-top: auto;
+        }
+        .btn-pricing:hover { background: #115e59; }
+
+        /* ===== FAQ ===== */
+        .faq-list { max-width: 700px; margin: 0 auto; text-align: left; }
+        .faq-item {
+            border: 1px solid #e2e8f0; border-radius: 8px;
+            margin-bottom: 12px; background: #fff; overflow: hidden;
+        }
+        .faq-item summary {
+            padding: 16px 20px; font-weight: 600;
+            font-size: 0.95rem; color: #0f172a;
+            cursor: pointer; list-style: none;
+            display: flex; justify-content: space-between; align-items: center;
+            background: #f8fafc; transition: background 0.2s;
+        }
+        .faq-item summary:hover { background: #f1f5f9; }
+        .faq-item summary::after {
+            content: '+'; font-size: 1.2rem; color: #64748b; font-weight: 400;
+        }
+        .faq-item[open] summary::after { content: '−'; }
+        .faq-item[open] summary { background: #fff; border-bottom: 1px solid #e2e8f0; }
+        .faq-item p {
+            padding: 16px 20px; font-size: 0.9rem;
+            color: #64748b; line-height: 1.6;
+        }
+
+        /* ===== Footer ===== */
+        .site-footer {
+            background: #0f172a; color: #e2e8f0;
+            padding: 60px 0 30px;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px; margin-bottom: 40px;
+        }
+        .footer-brand h3 {
+            font-size: 1.4rem; font-weight: 700;
+            color: #fff; margin-bottom: 12px;
+        }
+        .footer-brand p {
+            font-size: 0.85rem; color: #94a3b8;
+            margin-bottom: 16px; max-width: 300px;
+        }
+        .social-icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 32px; height: 32px; border-radius: 50%;
+            background: #1e293b; color: #e2e8f0;
+            font-size: 0.9rem; transition: background 0.2s;
+        }
+        .social-icon:hover { background: #334155; }
+        .footer-col h4 {
+            font-size: 0.9rem; font-weight: 600;
+            color: #fff; margin-bottom: 16px;
+        }
+        .footer-col a {
+            display: block; font-size: 0.85rem;
+            color: #94a3b8; margin-bottom: 10px;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover { color: #fff; }
+        .footer-bottom {
+            border-top: 1px solid #1e293b;
+            padding-top: 24px; text-align: center;
+            font-size: 0.8rem; color: #64748b;
+        }
+        .footer-bottom a { color: #0d9488; }
+
+        /* ============================================================ */
+        /*   TRANSITION + AUTH                                         */
+        /* ============================================================ */
+        #transitionOverlay {
+            position: fixed; inset: 0;
+            background: rgba(255, 255, 255, 0);
+            z-index: 10000; pointer-events: none;
+            opacity: 0;
+            transition: background 0.6s ease, opacity 0.6s ease;
+        }
+        #transitionOverlay.active {
+            background: #ffffff; pointer-events: all; opacity: 1;
+        }
+
+        .auth-fullscreen, .dash-fullscreen {
+            position: fixed; inset: 0; display: none;
+            z-index: 10001; background: #ffffff;
+            overflow-y: auto; opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .auth-fullscreen.active, .dash-fullscreen.active {
+            display: block; opacity: 1;
+        }
+
+        .auth-fullscreen-inner {
+            position: relative; z-index: 2;
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            padding: 40px 24px;
+        }
+
+        .auth-card {
+            background: #ffffff; border-radius: 24px;
+            max-width: 440px; width: 100%;
+            padding: 40px 32px 32px;
+            box-shadow: 0 30px 100px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 118, 110, 0.08);
+            position: relative;
+            transform: translateY(20px); opacity: 0;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+        }
+        .auth-fullscreen.active .auth-card {
+            transform: translateY(0); opacity: 1;
+            transition-delay: 0.2s;
+        }
+
+        .auth-close {
+            position: absolute; top: 16px; right: 16px;
+            width: 36px; height: 36px; border-radius: 50%;
+            background: #f1f5f9; border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; color: #64748b;
+            transition: background 0.2s, color 0.2s; z-index: 10;
+        }
+        .auth-close:hover { background: #e2e8f0; color: #0f172a; }
+
+        .auth-logo-simple { display: flex; justify-content: center; margin-bottom: 12px; }
+        .auth-logo-simple img { height: 64px; width: auto; object-fit: contain; }
+        .auth-title {
+            font-size: 1.6rem; font-weight: 700;
+            color: #0f172a; text-align: center; margin-bottom: 4px;
+        }
+        .auth-subtitle {
+            font-size: 0.9rem; color: #64748b;
+            text-align: center; margin-bottom: 24px;
+        }
+        .btn-google {
+            width: 100%; display: flex; align-items: center; justify-content: center;
+            gap: 10px; padding: 12px 14px;
+            background: #fff; border: 1px solid #dadce0;
+            border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+            color: #3c4043; cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+        .btn-google:hover { background: #f8fafc; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        .btn-google svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .divider {
+            display: flex; align-items: center; gap: 12px;
+            margin: 20px 0; color: #94a3b8; font-size: 0.8rem;
+        }
+        .divider::before, .divider::after {
+            content: ''; flex: 1; height: 1px; background: #e2e8f0;
+        }
+        .auth-form .form-group { margin-bottom: 16px; }
+        .auth-form label {
+            display: block; font-size: 0.85rem; font-weight: 600;
+            color: #334155; margin-bottom: 6px;
+        }
+        .auth-form label span { color: #ef4444; }
+        .auth-form .form-control {
+            width: 100%; padding: 12px 14px;
+            border: 1px solid #cbd5e1; border-radius: 8px;
+            font-size: 0.9rem; font-family: inherit;
+            color: #0f172a;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #fff;
+        }
+        .auth-form .form-control:focus {
+            outline: none; border-color: #0f766e;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+        }
+        .password-strength {
+            height: 4px; background: #e2e8f0; border-radius: 4px;
+            margin-top: 8px; overflow: hidden;
+        }
+        .password-strength-bar {
+            height: 100%; width: 0%; border-radius: 4px;
+            transition: width 0.3s, background 0.3s;
+        }
+        .password-hint { font-size: 0.75rem; color: #94a3b8; margin-top: 6px; }
+        .btn-auth-submit {
+            width: 100%; padding: 14px;
+            background: #0f766e; color: #fff;
+            border: none; border-radius: 8px;
+            font-size: 1rem; font-weight: 600;
+            cursor: pointer; transition: background 0.2s;
+            font-family: inherit; margin-top: 8px;
+        }
+        .btn-auth-submit:hover { background: #115e59; }
+        .btn-auth-submit:disabled { background: #94a3b8; cursor: not-allowed; }
+        .auth-footer {
+            text-align: center; font-size: 0.85rem;
+            color: #64748b; margin-top: 20px;
+        }
+        .auth-footer a { color: #0f766e; font-weight: 600; cursor: pointer; }
+        .form-extra-row {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 16px; margin-top: -4px; font-size: 0.8rem;
+        }
+        .form-extra-row label {
+            display: flex; align-items: center; gap: 6px;
+            color: #475569; cursor: pointer;
+        }
+        .form-extra-row a { color: #0f766e; font-weight: 600; }
+        .auth-error {
+            background: #fef2f2; color: #dc2626;
+            border: 1px solid #fecaca;
+            padding: 10px 14px; border-radius: 8px;
+            font-size: 0.85rem; margin-bottom: 12px;
+            display: none;
+        }
+        .auth-error.show { display: block; }
+
+        /* ============================================================ */
+        /*   HOW IT WORKS — BLACK & WHITE CINEMATIC                    */
+        /* ============================================================ */
+        .how-fullscreen {
+            position: fixed; inset: 0; display: none;
+            z-index: 10002; background: #000000;
+            overflow: hidden; opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        .how-fullscreen.active { display: block; opacity: 1; }
+
+        .how-fullscreen::before {
+            content: ''; position: absolute; inset: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.03) 0%, transparent 50%);
+            z-index: 1; pointer-events: none;
+        }
+        .how-fullscreen::after {
+            content: ''; position: absolute; inset: 0;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            z-index: 2; pointer-events: none;
+            animation: filmGrain 0.5s steps(2) infinite;
+        }
+        @keyframes filmGrain {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(-2%, -2%); }
+            50% { transform: translate(2%, 2%); }
+            75% { transform: translate(-1%, 1%); }
+            100% { transform: translate(1%, -1%); }
+        }
+        .how-vignette {
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.85) 100%);
+            z-index: 3; pointer-events: none;
+        }
+        .how-close {
+            position: absolute; top: 24px; right: 24px;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; z-index: 100;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(10px);
+        }
+        .how-close:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05) rotate(90deg);
+        }
+        .how-content {
+            position: relative; z-index: 10;
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 80px 24px 40px;
+            max-width: 860px; margin: 0 auto; width: 100%;
+        }
+        .how-heading-wrap {
+            width: 100%; margin-bottom: 12px;
+            min-height: 3.5rem; display: flex;
+            align-items: center; justify-content: center;
+        }
+        .how-heading {
+            font-size: 1.9rem; font-weight: 700;
+            color: #ffffff; text-align: center;
+            letter-spacing: -0.02em; line-height: 1.3;
+            font-family: 'Inter', sans-serif;
+        }
+        .how-heading .typed-char {
+            opacity: 0; animation: charFadeIn 0.04s forwards;
+        }
+        .how-cursor {
+            display: inline-block; width: 2px;
+            height: 1.6rem; background: #ffffff;
+            margin-left: 3px; vertical-align: middle;
+            animation: cursorBlink 0.85s steps(2) infinite;
+            box-shadow: 0 0 8px rgba(255,255,255,0.6);
+        }
+        @keyframes charFadeIn { to { opacity: 1; } }
+        @keyframes cursorBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .how-subheading {
+            font-size: 0.9rem; color: rgba(255, 255, 255, 0.4);
+            text-align: center; letter-spacing: 0.15em;
+            text-transform: uppercase; margin-bottom: 50px;
+            font-weight: 500;
+        }
+        .how-stage {
+            width: 100%; position: relative;
+            min-height: 340px; display: flex;
+            align-items: center; justify-content: center;
+        }
+        .how-step {
+            position: absolute; inset: 0;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center; opacity: 0;
+            transform: translateY(40px) scale(0.96);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none; padding: 0 16px;
+        }
+        .how-step.active {
+            opacity: 1; transform: translateY(0) scale(1);
+            pointer-events: all;
+        }
+        .how-step.exiting {
+            opacity: 0; transform: translateY(-40px) scale(0.96);
+        }
+        .how-step-num {
+            font-size: 0.7rem; font-weight: 700;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.4em; text-transform: uppercase;
+            margin-bottom: 20px; font-family: 'Inter', monospace;
+        }
+        .how-step-title {
+            font-size: 2.2rem; font-weight: 700;
+            color: #ffffff; text-align: center;
+            margin-bottom: 20px; line-height: 1.2;
+            letter-spacing: -0.02em; min-height: 2.6rem;
+        }
+        .how-step-title .typed-char {
+            opacity: 0; animation: charFadeIn 0.04s forwards;
+        }
+        .how-step-desc {
+            font-size: 1.05rem; color: rgba(255, 255, 255, 0.65);
+            text-align: center; line-height: 1.75;
+            max-width: 620px; margin-bottom: 32px;
+            min-height: 5.5rem;
+        }
+        .how-step-desc .typed-char {
+            opacity: 0; animation: charFadeIn 0.03s forwards;
+        }
+        .how-step-subpoints {
+            list-style: none; text-align: left;
+            margin-bottom: 36px; max-width: 520px; width: 100%;
+        }
+        .how-step-subpoints li {
+            display: flex; align-items: flex-start; gap: 14px;
+            font-size: 0.95rem; color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 16px; opacity: 0;
+            animation: subPointFade 0.6s ease forwards;
+        }
+        .mini-checkbox {
+            flex-shrink: 0; width: 20px; height: 20px;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            border-radius: 4px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.25s ease; margin-top: 1px;
+            position: relative; background: transparent;
+        }
+        .mini-checkbox:hover {
+            border-color: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .mini-checkbox.checked {
+            background: #ffffff; border-color: #ffffff;
+        }
+        .mini-checkbox.checked::after {
+            content: ''; width: 5px; height: 10px;
+            border: solid #000000; border-width: 0 2px 2px 0;
+            transform: rotate(45deg) translate(-1px, -1px);
+            animation: checkAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes checkAppear {
+            0% { transform: rotate(45deg) scale(0) translate(-1px, -1px); }
+            60% { transform: rotate(45deg) scale(1.3) translate(-1px, -1px); }
+            100% { transform: rotate(45deg) scale(1) translate(-1px, -1px); }
+        }
+        .how-step-subpoints li span.sub-text { flex: 1; line-height: 1.6; }
+        @keyframes subPointFade {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .how-gotit-btn {
+            display: inline-flex; align-items: center; gap: 12px;
+            padding: 16px 40px;
+            background: #ffffff; color: #000000;
+            border: none; border-radius: 0;
+            font-size: 0.95rem; font-weight: 700;
+            cursor: pointer; font-family: inherit;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            letter-spacing: 0.02em;
+            opacity: 0; transform: translateY(10px);
+            pointer-events: none;
+        }
+        .how-gotit-btn.revealed {
+            opacity: 1; transform: translateY(0); pointer-events: all;
+        }
+        .how-gotit-btn:hover {
+            background: #000000; color: #ffffff;
+            box-shadow: inset 0 0 0 1.5px #ffffff;
+            transform: translateY(-2px);
+        }
+        .how-gotit-btn svg { transition: transform 0.3s ease; }
+        .how-gotit-btn:hover svg { transform: translateX(4px); }
+        .how-progress {
+            display: flex; align-items: center;
+            gap: 12px; margin-top: 48px;
+        }
+        .how-progress-dot {
+            width: 32px; height: 2px;
+            background: rgba(255, 255, 255, 0.15);
+            transition: all 0.4s ease; border-radius: 0;
+        }
+        .how-progress-dot.active {
+            background: #ffffff;
+            box-shadow: 0 0 8px rgba(255,255,255,0.5);
+        }
+        .how-progress-dot.completed {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        .how-progress-label {
+            font-size: 0.75rem; color: rgba(255, 255, 255, 0.4);
+            margin-left: 12px; font-weight: 600;
+            font-family: 'Inter', monospace;
+            letter-spacing: 0.1em;
+        }
+
+        /* ============================================================ */
+        /*   DASHBOARD STYLES                                           */
+        /* ============================================================ */
+        .dash-fullscreen { background: #f4f6fb; }
+        .dashboard { width: 100%; min-height: 100vh; display: flex; flex-direction: column; }
+
+        :root {
+            --teal: #0f766e;
+            --teal-light: #14b8a6;
+            --orange: #ea580c;
+            --blue: #1d4ed8;
+            --purple: #6d28d9;
+            --red: #dc2626;
+            --navy: #0b1e33;
+            --slate: #64748b;
+            --slate-light: #94a3b8;
+            --border: rgba(203, 213, 225, 0.55);
+            --card-bg: rgba(255, 255, 255, 0.97);
+        }
+
+        .dashboard-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 16px 40px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 200;
+        }
+        .header-left { display: flex; align-items: center; gap: 14px; }
+        .dash-brand-logo {
+            width: 40px; height: 40px;
+            border-radius: 12px;
+            overflow: hidden;
+            display: grid; place-items: center;
+            box-shadow: 0 6px 16px rgba(15, 118, 110, 0.3);
+        }
+        .dash-brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+        .dash-brand-name {
+            font-family: 'Inter', sans-serif;
+            font-size: 24px; font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #0b1e33 0%, #1f3a5f 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            cursor: pointer;
+        }
+        .header-right { display: flex; align-items: center; gap: 16px; }
+        .header-chip {
+            display: flex; align-items: center; gap: 8px;
+            padding: 8px 14px; border-radius: 30px;
+            background: rgba(15, 118, 110, 0.08);
+            border: 1px solid rgba(15, 118, 110, 0.15);
+            font-size: 13px; font-weight: 600;
+            color: var(--teal);
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+        .header-chip:hover { background: rgba(15, 118, 110, 0.14); }
+        .avatar {
+            width: 46px; height: 46px;
+            background: linear-gradient(135deg, #0b1e33 0%, #1f3a5f 100%);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 600; font-size: 19px; text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(11, 30, 51, 0.25);
+            cursor: pointer;
+        }
+        .menu-icon {
+            display: flex; flex-direction: column; justify-content: space-between;
+            width: 30px; height: 22px;
+            cursor: pointer; background: transparent; border: none; padding: 0;
+        }
+        .menu-icon span {
+            display: block; height: 3px; width: 100%;
+            background-color: #1e293b; border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .menu-icon:hover span { background-color: var(--teal); }
+
+        .dashboard-main { display: flex; flex: 1; position: relative; }
+
+        .sidebar {
+            position: fixed;
+            top: 77px; left: 0;
+            width: 280px; height: calc(100vh - 77px);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--border);
+            padding: 24px 16px;
+            display: flex; flex-direction: column; gap: 6px;
+            transform: translateX(-110%);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 300;
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.05);
+            overflow-y: auto;
+        }
+        .sidebar.open { transform: translateX(0); }
+        .sidebar-section-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.08em;
+            color: var(--slate-light);
+            padding: 14px 20px 6px;
+        }
+        .sidebar-item {
+            display: flex; align-items: center; gap: 14px;
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-size: 15px; font-weight: 500; color: #2c3e50;
+            transition: all 0.25s;
+            cursor: pointer;
+            border: none; background: transparent;
+            width: 100%; text-align: left;
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            position: relative;
+        }
+        .sidebar-item::before {
+            content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 4px;
+            background: var(--teal); border-radius: 0 4px 4px 0;
+            transform: scaleY(0); transition: transform 0.25s;
+        }
+        .sidebar-item:hover::before { transform: scaleY(1); }
+        .sidebar-item i { font-size: 16px; width: 22px; color: #4a5c6e; text-align: center; }
+        .sidebar-item:hover {
+            background: linear-gradient(90deg, rgba(15, 118, 110, 0.08) 0%, transparent 100%);
+            color: var(--navy); transform: translateX(4px);
+        }
+        .sidebar-item:hover i { color: var(--teal); }
+        .sidebar-item.active {
+            background: linear-gradient(90deg, rgba(15, 118, 110, 0.14) 0%, transparent 100%);
+            color: var(--navy); font-weight: 600;
+        }
+        .sidebar-item.active::before { transform: scaleY(1); }
+        .sidebar-item.active i { color: var(--teal); }
+        .sidebar-item.logout-item { color: var(--red); margin-top: 12px; border-top: 1px solid #e9eef2; padding-top: 18px; }
+        .sidebar-item.logout-item i { color: var(--red); }
+
+        .sidebar-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.3);
+            z-index: 250; opacity: 0; visibility: hidden;
+            transition: all 0.3s;
+        }
+        .sidebar-overlay.active { opacity: 1; visibility: visible; }
+
+        .main-content {
+            flex: 1; width: 100%;
+            padding: 24px 40px 60px;
+            display: flex; flex-direction: column;
+            overflow-y: auto; position: relative;
+        }
+        .view { display: none; }
+        .view.active { display: block; animation: viewEnter 0.4s ease both; }
+        @keyframes viewEnter {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dash-hero {
+            background: linear-gradient(135deg, #0b1e33 0%, #1f3a5f 55%, #0f766e 100%);
+            border-radius: 26px;
+            padding: 32px 36px;
+            color: #fff;
+            display: flex; flex-wrap: wrap; align-items: center; gap: 26px;
+            margin-bottom: 26px;
+            position: relative; overflow: hidden;
+            box-shadow: 0 20px 45px rgba(11, 30, 51, 0.18);
+        }
+        .dash-hero::before {
+            content: ''; position: absolute; top: -60%; right: -10%;
+            width: 420px; height: 420px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(20, 184, 166, 0.32) 0%, transparent 65%);
+            pointer-events: none;
+        }
+        .hero-content { flex: 1; min-width: 220px; position: relative; z-index: 1; }
+        .hero-chip {
+            display: inline-flex; align-items: center; gap: 7px;
+            font-size: 12px; font-weight: 600;
+            padding: 6px 12px; border-radius: 30px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            margin-bottom: 14px;
+            color: #c7fff7;
+        }
+        .hero-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 28px; font-weight: 800;
+            letter-spacing: -0.8px;
+            line-height: 1.2; margin-bottom: 8px;
+        }
+        .hero-title .accent { color: #5eead4; }
+        .hero-sub {
+            font-size: 14.5px;
+            color: rgba(255, 255, 255, 0.78);
+            line-height: 1.65; max-width: 480px;
+        }
+        .hero-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            margin-top: 18px;
+            padding: 12px 22px;
+            border-radius: 12px; border: none;
+            background: linear-gradient(135deg, #14b8a6, #0f766e);
+            color: #fff;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 14.5px; font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(20, 184, 166, 0.4);
+            transition: all 0.3s;
+        }
+        .hero-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(20, 184, 166, 0.55); }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin: 0 0 26px;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 20px; padding: 22px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+            transition: all 0.35s;
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(11, 30, 51, 0.08);
+        }
+        .stat-top { display: flex; justify-content: space-between; align-items: center; }
+        .stat-icon {
+            width: 46px; height: 46px; border-radius: 13px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 19px; color: white;
+        }
+        .stat-icon.teal { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+        .stat-icon.orange { background: linear-gradient(135deg, #ea580c, #f97316); }
+        .stat-icon.purple { background: linear-gradient(135deg, #6d28d9, #8b5cf6); }
+        .stat-value {
+            font-family: 'Inter', sans-serif;
+            font-size: 32px; font-weight: 800;
+            color: var(--navy); letter-spacing: -1px; line-height: 1;
+        }
+        .stat-label { font-size: 13.5px; color: var(--slate); font-weight: 500; }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+        .quick-action {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px; padding: 22px;
+            display: flex; flex-direction: row;
+            align-items: center; gap: 16px;
+            cursor: pointer;
+            transition: all 0.35s;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+            text-align: left;
+            font-family: 'Hind Siliguri', sans-serif;
+            border: none;
+            width: 100%;
+        }
+        .quick-action:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(11, 30, 51, 0.08);
+            border-color: rgba(15, 118, 110, 0.3);
+        }
+        .quick-action .qa-icon {
+            width: 50px; height: 50px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; color: white;
+            flex-shrink: 0;
+        }
+        .qa-icon.teal { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+        .qa-icon.orange { background: linear-gradient(135deg, #ea580c, #f97316); }
+        .qa-icon.purple { background: linear-gradient(135deg, #6d28d9, #8b5cf6); }
+        .qa-icon.blue { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
+        .qa-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+        .qa-desc { font-size: 13px; color: var(--slate); }
+        .qa-arrow { color: var(--slate-light); margin-left: auto; }
+
+        /* Publish / Form views */
+        .publish-hero { text-align: center; padding: 20px 0 10px; }
+        .publish-greeting {
+            font-family: 'Inter', sans-serif;
+            font-size: 36px; font-weight: 800;
+            letter-spacing: -1px; color: #0b1e33;
+            margin-bottom: 10px;
+        }
+        .publish-greeting .accent {
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .publish-greeting-sub { font-size: 15px; color: #64748b; max-width: 520px; margin: 0 auto 20px; }
+
+        .publish-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px; margin-top: 20px;
+        }
+        .publish-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 28px 24px;
+            display: flex; flex-direction: column; gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.03);
+            text-align: left;
+            position: relative;
+        }
+        .publish-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 36px rgba(11,30,51,0.1);
+            border-color: rgba(15,118,110,0.35);
+        }
+        .publish-card.pro {
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+            border-color: rgba(15,118,110,0.3);
+        }
+        .publish-card.pro::before {
+            content: 'RECOMMENDED';
+            position: absolute; top: 16px; right: 16px;
+            font-size: 10px; font-weight: 800;
+            letter-spacing: 0.1em; color: #fff;
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            padding: 5px 12px; border-radius: 30px;
+        }
+        .pc-icon {
+            width: 54px; height: 54px; border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; color: #fff;
+        }
+        .pc-icon.free { background: linear-gradient(135deg, #ea580c, #f97316); }
+        .pc-icon.pro { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+        .publish-card h3 { font-size: 18px; font-weight: 700; color: #0b1e33; }
+        .publish-card p { font-size: 13.5px; color: #64748b; line-height: 1.6; }
+        .pc-action {
+            margin-top: 8px;
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 8px; padding: 12px 20px;
+            border-radius: 12px; border: none;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 14.5px; font-weight: 600;
+            cursor: pointer; width: 100%; transition: all 0.25s;
+        }
+        .pc-action.free-btn {
+            background: #fff; color: #c2410c;
+            border: 1.5px solid rgba(249,115,22,0.5);
+        }
+        .pc-action.free-btn:hover { background: rgba(249,115,22,0.08); }
+        .pc-action.pro-btn {
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            color: #fff; box-shadow: 0 6px 18px rgba(15,118,110,0.35);
+        }
+        .pc-action.pro-btn:hover { transform: translateY(-2px); }
+
+        .form-card {
+            background: #fff;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 36px rgba(11,30,51,0.06);
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label {
+            font-size: 13.5px; font-weight: 600; color: var(--navy);
+        }
+        .form-group label .req { color: var(--red); }
+        .form-group input[type="text"],
+        .form-group input[type="tel"],
+        .form-group input[type="email"] {
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: #fff;
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            font-size: 14.5px;
+            color: var(--navy);
+            outline: none;
+            transition: all 0.25s;
+        }
+        .form-group input:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 4px rgba(15,118,110,0.1);
+        }
+        .site-name-input-group {
+            display: flex; align-items: stretch;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: #fff; overflow: hidden;
+        }
+        .site-name-input-group:focus-within {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 4px rgba(15,118,110,0.1);
+        }
+        .site-name-input-group input {
+            flex: 1; padding: 12px 14px; border: none;
+            background: transparent; outline: none;
+            font-family: inherit; font-size: 14.5px;
+        }
+        .site-name-suffix {
+            display: flex; align-items: center;
+            padding: 0 14px;
+            background: rgba(15,118,110,0.08);
+            border-left: 1.5px solid var(--border);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px; font-weight: 700;
+            color: var(--teal);
+        }
+        .upload-modes {
+            display: flex; gap: 8px;
+            background: rgba(241,245,249,0.8);
+            padding: 5px; border-radius: 14px;
+            margin-bottom: 14px; border: 1px solid var(--border);
+        }
+        .upload-mode-btn {
+            flex: 1; padding: 11px 14px; border-radius: 10px;
+            border: none; background: transparent;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 14px; font-weight: 600;
+            color: var(--slate); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: all 0.25s;
+        }
+        .upload-mode-btn.active {
+            background: #fff; color: var(--teal);
+            box-shadow: 0 4px 12px rgba(11,30,51,0.08);
+        }
+        .code-editor {
+            width: 100%; min-height: 200px; padding: 16px;
+            border-radius: 14px; border: 1.5px solid var(--border);
+            background: #0b1e33; color: #a7f3d0;
+            font-family: 'Courier New', monospace;
+            font-size: 13.5px; line-height: 1.6;
+            outline: none; resize: vertical;
+        }
+        .file-upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 16px; padding: 36px 20px;
+            text-align: center; cursor: pointer;
+            transition: all 0.25s;
+            background: rgba(241,245,249,0.5);
+        }
+        .file-upload-area:hover {
+            border-color: var(--teal);
+            background: rgba(15,118,110,0.04);
+        }
+        .file-upload-area i { font-size: 34px; color: var(--teal); margin-bottom: 10px; display: block; }
+        .preview-frame-wrap {
+            border: 1.5px solid var(--border);
+            border-radius: 16px; overflow: hidden;
+            background: #fff; margin-top: 12px;
+        }
+        .preview-browser-bar {
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 14px; background: #f1f5f9;
+            border-bottom: 1px solid var(--border);
+        }
+        .preview-dot { width: 10px; height: 10px; border-radius: 50%; }
+        .preview-dot.r { background: #ff5f57; }
+        .preview-dot.y { background: #febc2e; }
+        .preview-dot.g { background: #28c840; }
+        .preview-url {
+            flex: 1; margin-left: 10px; padding: 5px 12px;
+            background: #fff; border-radius: 6px;
+            font-family: 'Inter', monospace; font-size: 11.5px;
+            color: var(--slate);
+        }
+        #previewFrame {
+            width: 100%; height: 360px; border: none; background: #fff; display: block;
+        }
+        .publish-submit-row {
+            display: flex; justify-content: flex-end; gap: 12px;
+            margin-top: 20px; flex-wrap: wrap;
+        }
+        .btn-secondary {
+            padding: 12px 24px; border-radius: 40px;
+            border: 1.5px solid var(--border);
+            background: #fff; color: var(--slate);
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 14.5px; font-weight: 600;
+            cursor: pointer; transition: all 0.25s;
+        }
+        .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+        .btn-publish {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 12px 32px; border-radius: 40px; border: none;
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            color: #fff;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 15px; font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(15,118,110,0.4);
+            transition: all 0.3s;
+        }
+        .btn-publish:hover { transform: translateY(-2px); }
+        .btn-publish:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        .published-result {
+            display: none;
+            background: linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%);
+            border: 1.5px solid rgba(15,118,110,0.3);
+            border-radius: 22px; padding: 28px;
+            text-align: center; margin-top: 20px;
+        }
+        .published-result.show { display: block; }
+        .published-result .success-icon {
+            width: 60px; height: 60px; margin: 0 auto 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            display: grid; place-items: center;
+            color: #fff; font-size: 26px;
+        }
+        .published-link-box {
+            display: inline-flex; align-items: center; gap: 12px;
+            padding: 12px 20px; background: #fff;
+            border: 1.5px solid rgba(15,118,110,0.3);
+            border-radius: 40px; margin-top: 12px;
+            flex-wrap: wrap; justify-content: center;
+        }
+        .published-link-box a {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px; font-weight: 700;
+            color: var(--teal); text-decoration: none;
+        }
+
+        /* Payment */
+        .payment-method-box {
+            display: flex; align-items: center; gap: 16px;
+            background: #f8fafc; border: 1px solid var(--border);
+            border-radius: 16px; padding: 20px; margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .bkash-logo-img {
+            height: 42px; width: auto;
+            object-fit: contain;
+        }
+        .pm-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 22px; font-weight: 800;
+            color: #e2136e; letter-spacing: 1px;
+        }
+        .copy-number-btn {
+            padding: 10px 18px; border-radius: 10px;
+            border: none; background: #e2136e; color: #fff;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 13.5px; font-weight: 600;
+            cursor: pointer; margin-left: auto;
+        }
+        .selected-plan-summary {
+            display: flex; justify-content: space-between; align-items: center;
+            background: linear-gradient(135deg, #f0fdfa, #ecfdf5);
+            border: 1px solid rgba(15,118,110,0.2);
+            border-radius: 14px; padding: 16px 20px; margin-bottom: 20px;
+        }
+        .sps-value { font-weight: 700; color: var(--navy); font-size: 16px; }
+        .sps-price { font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 800; color: var(--teal); }
+
+        .payment-steps { list-style: none; margin-bottom: 20px; }
+        .payment-steps li {
+            display: flex; align-items: flex-start; gap: 12px;
+            font-size: 14px; color: #334155; margin-bottom: 12px;
+        }
+        .step-num {
+            width: 24px; height: 24px; border-radius: 50%;
+            background: var(--teal); color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 700; flex-shrink: 0;
+        }
+
+        .empty-state {
+            display: flex; flex-direction: column;
+            align-items: center; text-align: center;
+            gap: 12px; padding: 50px 20px;
+        }
+        .empty-state i { font-size: 48px; color: rgba(148,163,184,0.5); }
+        .empty-state h3 { font-size: 18px; font-weight: 700; color: var(--navy); }
+        .empty-state p { font-size: 14px; color: var(--slate); max-width: 360px; }
+        .cta-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px; border-radius: 40px; border: none;
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            color: white; font-family: 'Hind Siliguri', sans-serif;
+            font-size: 15px; font-weight: 600; cursor: pointer;
+            box-shadow: 0 6px 18px rgba(15,118,110,0.3);
+            transition: all 0.3s;
+        }
+        .cta-btn:hover { transform: translateY(-2px); }
+
+        .clean-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+        .clean-header-icon {
+            width: 52px; height: 52px; border-radius: 14px;
+            display: grid; place-items: center;
+            font-size: 20px; color: #fff;
+        }
+        .clean-header-text h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 22px; font-weight: 800;
+            color: var(--navy); margin-bottom: 2px;
+        }
+        .clean-header-text p { font-size: 13.5px; color: var(--slate); }
+
+        /* Confirmation modal */
+        .confirmation-overlay {
+            position: fixed; inset: 0;
+            background: rgba(15,23,42,0.45);
+            z-index: 10050;
+            display: none; align-items: center; justify-content: center;
+            padding: 20px;
+        }
+        .confirmation-overlay.show { display: flex; }
+        .confirmation-box {
+            background: #fff; border-radius: 24px;
+            padding: 36px 32px; max-width: 400px; width: 100%;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+            animation: scaleIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .confirmation-icon {
+            width: 64px; height: 64px; margin: 0 auto 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            display: grid; place-items: center;
+            color: #fff; font-size: 28px;
+        }
+        .confirmation-box.warning-box .confirmation-icon {
+            background: linear-gradient(135deg, #ea580c, #f97316);
+        }
+        .confirmation-box h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 22px; font-weight: 800;
+            color: var(--navy); margin-bottom: 8px;
+        }
+        .confirmation-box p { font-size: 14.5px; color: var(--slate); margin-bottom: 24px; line-height: 1.6; }
+        .btn-done {
+            padding: 12px 36px; border-radius: 40px; border: none;
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            color: #fff; font-family: 'Hind Siliguri', sans-serif;
+            font-size: 15px; font-weight: 700; cursor: pointer;
+        }
+
+        .sites-list { display: flex; flex-direction: column; gap: 12px; }
+        .site-item {
+            background: #fff; border: 1px solid var(--border);
+            border-radius: 14px; padding: 16px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 12px; flex-wrap: wrap;
+        }
+        .site-item a {
+            font-weight: 700; color: var(--teal);
+            font-family: 'Inter', sans-serif;
+        }
+        .site-item .site-meta { font-size: 12.5px; color: var(--slate); }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+            .pricing-card.selected { transform: none; }
+            .pricing-card.selected:hover { transform: translateY(-6px); }
+        }
+        @media (max-width: 900px) {
+            .hero-content { flex-direction: column; }
+            .hero-text { max-width: 100%; }
+            .hero-code-box { max-width: 100%; width: 100%; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .why-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .stats-row { grid-template-columns: 1fr; }
+            .quick-actions { grid-template-columns: 1fr; }
+            .publish-options { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .main-content { padding: 20px 20px 40px; }
+            .dashboard-header { padding: 14px 20px; }
+        }
+        @media (max-width: 600px) {
+            .header-container { padding: 0 16px; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .hero-buttons { flex-direction: column; }
+            .features-grid { grid-template-columns: 1fr; }
+            .why-grid { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .auth-card { padding: 32px 20px 24px; }
+            .how-heading { font-size: 1.35rem; }
+            .how-step-title { font-size: 1.5rem; }
+            .nav-actions { gap: 8px; }
+            .btn-dashboard, .btn-teal { padding: 8px 14px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="cloudCanvas"></canvas>
+    <div id="transitionOverlay"></div>
+
+    <!-- ===== Header ===== -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="#home" class="brand">
+                <img src="https://res.cloudinary.com/s12kj0jt/image/upload/f_auto,q_auto/Untitled_Design" 
+                     alt="MeghNin Logo" class="brand-logo">
+                <span>MeghNin</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#home">হোম</a>
+                <a href="#features">ফিচার</a>
+                <a href="#pricing">প্রাইসিং</a>
+                <a href="#blog">ব্লগ</a>
+                <a href="#help">সাহায্য</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="dashboardBtn" class="btn-dashboard">
+                    <i class="fas fa-th-large"></i> ড্যাশবোর্ড
+                </button>
+                <button id="registerBtn" class="btn-teal">রেজিস্টার করুন</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">শুধুমাত্র বাংলাদেশীদের জন্য হোস্টিং সেবা</div>
+                <h1>তোমার নিজের ওয়েবসাইট লাইভ করো সবচেয়ে কম টাকায়</h1>
+                <p>HTML / CSS / JS সাপোর্ট— সবই এক প্ল্যাটফর্মে শুরু হোক সাশ্রয়ী, নিরাপদ আর সহজে</p>
+                <div class="hero-buttons">
+                    <button id="heroRegisterBtn" class="btn-teal">এখনই শুরু করুন →</button>
+                    <button id="howItWorksBtn" class="btn-outline-teal">
+                        <span style="display:inline-flex;align-items:center;gap:6px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            দেখুন কিভাবে কাজ করে
+                        </span>
+                    </button>
+                </div>
+            </div>
+            <div class="hero-code-box">
+                <div class="code-header">
+                    <div class="code-dot"></div>
+                    yourwebsite.meghnin
+                </div>
+                <ul class="code-list">
+                    <li>ফ্রি ডোমেইন সহায়তা</li>
+                    <li>HTML / CSS / JS সাপোর্ট</li>
+                    <li>মাসিক সাশ্রয়ী প্ল্যান</li>
+                    <li>24 ঘন্টার মধ্যে ওয়েবসাইট পাবলিশ</li>
+                    <li>প্লান অনুযায়ী কোড আপডেট সিস্টেম</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section class="section-features" id="features">
+        <div class="container">
+            <h2 class="section-title">মাত্র ৪টি ধাপে তোমার সাইট লাইভ</h2>
+            <p class="section-subtitle">সহজ, দ্রুত ও ঝামেলাহীন হোস্টিং</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon teal">1</div>
+                    <h3>হোস্টিং প্ল্যান নাও</h3>
+                    <p>২১ টাকা থেকে শুরু — মাত্র এক ক্লিকে প্ল্যান অ্যাক্টিভ।</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon teal">2</div>
+                    <h3>HTML ফাইল আপলোড বা সরাসরি কোড</h3>
+                    <p>সহজে আপলোড করো।</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon teal">3</div>
+                    <h3>তোমার ওয়েবসাইটের নাম দাও</h3>
+                    <p>নিজের ব্র্যান্ড থাকলে সেটাও লিখতে পারো</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon teal">4</div>
+                    <h3>বিকাশের মাধ্যমে কাঙ্ক্ষিত নাম্বারে পেমেন্ট করো</h3>
+                    <p>24 ঘন্টার মধ্যে ওয়েবসাইট পাবলিশ এবং লাইভ হয়ে যাবে</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Why Choose ===== -->
+    <section class="section-why" id="blog">
+        <div class="container">
+            <h2 class="section-title">কেন MeghNin বেছে নেবে?</h2>
+            <p class="section-subtitle">আমাদের হোস্টিং সেবা বাংলাদেশে সবচেয়ে সাশ্রয়ী এবং নির্ভরযোগ্য</p>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">⚡</div>
+                    <h3>দ্রুত গতি সিস্টেম</h3>
+                    <p>আমাদের নিজস্ব সিস্টেমদিয়ে ওয়েবসাইট লোড হবে ঝড়ের গতিতে।</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🔒</div>
+                    <h3>100% নিরাপদ নিশ্চয়তা</h3>
+                    <p>আপনার আপলোডকৃত ফাইল বা কোড আমাদের কাছে থাকবে সর্বোচ্চ নিরাপত্তায়।</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🎧</div>
+                    <h3>সহজ ড্যাশবোর্ড</h3>
+                    <p>ব্যবহারকারীর জন্য সহজ ও সুন্দর ড্যাশবোর্ড।</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">💾</div>
+                    <h3>নিয়মিত ব্যাকআপ</h3>
+                    <p>প্রতিদিন স্বয়ংক্রিয় ব্যাকআপ। ডেটা থাকবে নিরাপদ।</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🚀</div>
+                    <h3>দ্রুত সাপোর্ট</h3>
+                    <p>সমস্যা হলে ২৪/৭ সাপোর্ট টিম পাশে আছে।</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🌐</div>
+                    <h3>নিজস্ব ওয়েবসাইটের নাম</h3>
+                    <p>নিজের ওয়েবসাইটের নাম ব্যবহার করে ব্র্যান্ড তৈরি করুন</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Pricing ===== -->
+    <section class="section-pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">প্ল্যান বেছে নাও</h2>
+            <p class="section-subtitle">তোমার বাজেট অনুযায়ী সেরা প্ল্যান বেছে নাও</p>
+            <div class="pricing-grid" id="pricingGrid">
+                <div class="pricing-card" data-plan="starter">
+                    <div class="pop-badge">🔥 সবচেয়ে জনপ্রিয়</div>
+                    <div class="selected-check">✓</div>
+                    <h3>স্টার্টার</h3>
+                    <div class="price">৳২১ <span>টাকা</span></div>
+                    <p class="price-desc">২ দিনের জন্য</p>
+                    <ul class="pricing-features">
+                        <li>১টি ওয়েবসাইট</li>
+                        <li>২ বার আপডেট</li>
+                        <li>ধীরগতি ওয়েবসাইট লোড</li>
+                        <li>100% নিরাপত্তা</li>
+                    </ul>
+                    <button class="btn-pricing plan-btn">এখনই কিনুন</button>
+                </div>
+                <div class="pricing-card" data-plan="basic">
+                    <div class="pop-badge">🔥 সবচেয়ে জনপ্রিয়</div>
+                    <div class="selected-check">✓</div>
+                    <h3>বেসিক</h3>
+                    <div class="price">৳৪৯ <span>টাকা</span></div>
+                    <p class="price-desc">১৫ দিনের জন্য</p>
+                    <ul class="pricing-features">
+                        <li>২টি ওয়েবসাইট</li>
+                        <li>৪ বার আপডেট</li>
+                        <li>মিডিয়াম ওয়েবসাইট লোড</li>
+                        <li>100% নিরাপত্তা</li>
+                    </ul>
+                    <button class="btn-pricing plan-btn">এখনই কিনুন</button>
+                </div>
+                <div class="pricing-card featured selected" data-plan="standard">
+                    <div class="pop-badge">🔥 সবচেয়ে জনপ্রিয়</div>
+                    <div class="selected-check">✓</div>
+                    <h3>স্ট্যান্ডার্ড</h3>
+                    <div class="price">৳১৯৯ <span>টাকা</span></div>
+                    <p class="price-desc">১ মাসের জন্য</p>
+                    <ul class="pricing-features">
+                        <li>৫টি ওয়েবসাইট</li>
+                        <li>ফাস্ট ওয়েবসাইট লোড</li>
+                        <li>100% নিরাপত্তা</li>
+                        <li>আনলিমিটেড আপডেট</li>
+                    </ul>
+                    <button class="btn-pricing plan-btn">এখনই কিনুন</button>
+                </div>
+                <div class="pricing-card" data-plan="premium">
+                    <div class="pop-badge">🔥 সবচেয়ে জনপ্রিয়</div>
+                    <div class="selected-check">✓</div>
+                    <h3>প্রিমিয়াম</h3>
+                    <div class="price">৳৩৪৯ <span>টাকা</span></div>
+                    <p class="price-desc">৩ মাসের জন্য</p>
+                    <ul class="pricing-features">
+                        <li>সুপারফাস্ট ওয়েবসাইট লোড</li>
+                        <li>100% নিরাপত্তা</li>
+                        <li>আনলিমিটেড আপডেট</li>
+                        <li>প্রায়োরিটি সাপোর্ট</li>
+                    </ul>
+                    <button class="btn-pricing plan-btn">এখনই কিনুন</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section-faq" id="help">
+        <div class="container">
+            <h2 class="section-title">সাহায্য ও সাধারণ প্রশ্নোত্তর</h2>
+            <p class="section-subtitle">তোমার মনে যে প্রশ্ন আছে, তার উত্তর এখানে</p>
+            <div class="faq-list" id="faq">
+                <details class="faq-item">
+                    <summary>আমার ওয়েবসাইট কতক্ষণে লাইভ হবে?</summary>
+                    <p>অর্ডার কনফার্ম করার পর সাধারণত ৫-১০ মিনিটের মধ্যে আপনার ওয়েবসাইট লাইভ হয়ে যাবে। ফাইল আপলোড এবং ডোমেইন কনফিগারেশনের উপর নির্ভর করে সময় কিছুটা কম বা বেশি হতে পারে।</p>
+                </details>
+                <details class="faq-item">
+                    <summary>আমার কি নিজের ডোমেইন কিনতে হবে?</summary>
+                    <p>না, জরুরি নয়। আমরা দিয়ে দিব (যেমন: yourname.meghnin)। তবে আপনি চাইলে নিজের ডোমেইন কিনে সেটি কানেক্ট করতে পারবেন।</p>
+                </details>
+                <details class="faq-item">
+                    <summary>হোস্টিং প্ল্যান আপগ্রেড করতে পারব?</summary>
+                    <p>অবশ্যই! আপনি যেকোনো সময় আপনার প্ল্যান আপগ্রেড করতে পারবেন। ড্যাশবোর্ড থেকে সহজেই প্ল্যান পরিবর্তন করা যাবে।</p>
+                </details>
+                <details class="faq-item">
+                    <summary>ডাটাবেস সাপোর্ট আছে কি?</summary>
+                    <p>দুঃখিত, এই সাপোর্টটা এখনো আমরা চালু করিনি কিন্তু শীঘ্রই এটা চালু করা হবে।</p>
+                </details>
+                <details class="faq-item">
+                    <summary>কোনো সমস্যা হলে কাকে জানাবো?</summary>
+                    <p>আমাদের ২৪/৭ সাপোর্ট টিম আছে। ড্যাশবোর্ড থেকে টিকিট খুলে অথবা সরাসরি ইমেইলে যোগাযোগ করতে পারবেন।</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>MeghNin</h3>
+                    <p>আধুনিক, নির্ভরযোগ্য এবং সাশ্রয়ী হোস্টিং সেবা বাংলাদেশের মানুষের জন্য।</p>
+                    <a href="https://www.facebook.com/li.kh.un.675769" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">f</a>
+                </div>
+                <div class="footer-col">
+                    <h4>লিংক</h4>
+                    <a href="#home">হোম</a>
+                    <a href="#features">ফিচার</a>
+                    <a href="#pricing">প্রাইসিং</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+                <div class="footer-col">
+                    <h4>আইনগত</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Refund Policy</a>
+                </div>
+                <div class="footer-col">
+                    <h4>যোগাযোগ</h4>
+                    <a href="mailto:meghninn@gmail.com">ইমেইল: meghninn@gmail.com</a>
+                    <a href="tel:01886803000">ফোন: 01886803000</a>
+                    <a href="https://www.facebook.com/li.kh.un.675769" target="_blank" rel="noopener">Facebook</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 MeghNin. All rights reserved. | This website created & developed by 
+                    <a href="https://www.facebook.com/li.kh.un.675769" target="_blank" rel="noopener" style="color:#0d9488; font-weight:600;">Likhun</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================ -->
+    <!--   REGISTER                                                   -->
+    <!-- ============================================================ -->
+    <div class="auth-fullscreen" id="registerFullscreen">
+        <div class="auth-fullscreen-inner">
+            <div class="auth-card">
+                <button class="auth-close" id="registerClose" aria-label="Close">✕</button>
+                <div class="auth-logo-simple">
+                    <img src="https://res.cloudinary.com/s12kj0jt/image/upload/f_auto,q_auto/Untitled_Design" alt="MeghNin Logo">
+                </div>
+                <h2 class="auth-title">রেজিস্টার করুন</h2>
+                <p class="auth-subtitle">MeghNin-এ আপনার অ্যাকাউন্ট তৈরি করুন</p>
+                <div class="auth-error" id="regError"></div>
+                <form class="auth-form" id="registerForm" novalidate>
+                    <div class="form-group">
+                        <label for="regName">আপনার নাম <span>*</span></label>
+                        <input type="text" id="regName" class="form-control" placeholder="আপনার পুরো নাম লিখুন" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">ইমেইল <span>*</span></label>
+                        <input type="email" id="regEmail" class="form-control" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPhone">মোবাইল নাম্বার (বাংলাদেশ) <span>*</span></label>
+                        <input type="tel" id="regPhone" class="form-control" placeholder="01XXXXXXXXX" maxlength="11" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">পাসওয়ার্ড <span>*</span></label>
+                        <input type="password" id="regPassword" class="form-control" placeholder="শক্তিশালী পাসওয়ার্ড দিন" required>
+                        <div class="password-strength">
+                            <div class="password-strength-bar" id="pwStrengthBar"></div>
+                        </div>
+                        <div class="password-hint" id="pwHint">কমপক্ষে ৮ অক্ষর, ১টি সংখ্যা ও ১টি বিশেষ চিহ্ন</div>
+                    </div>
+                    <button type="submit" class="btn-auth-submit" id="regSubmitBtn">রেজিস্টার করুন</button>
+                </form>
+                <div class="auth-footer">
+                    ইতিমধ্যে অ্যাকাউন্ট আছে? <a href="#" id="loginLink">লগইন করুন</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--   LOGIN                                                      -->
+    <!-- ============================================================ -->
+    <div class="auth-fullscreen" id="loginFullscreen">
+        <div class="auth-fullscreen-inner">
+            <div class="auth-card">
+                <button class="auth-close" id="loginClose" aria-label="Close">✕</button>
+                <div class="auth-logo-simple">
+                    <img src="https://res.cloudinary.com/s12kj0jt/image/upload/f_auto,q_auto/Untitled_Design" alt="MeghNin Logo">
+                </div>
+                <h2 class="auth-title">লগইন করুন</h2>
+                <p class="auth-subtitle">আপনার MeghNin অ্যাকাউন্টে প্রবেশ করুন</p>
+                <div class="auth-error" id="loginError"></div>
+                <form class="auth-form" id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label for="loginEmail">ইমেইল <span>*</span></label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">পাসওয়ার্ড <span>*</span></label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="আপনার পাসওয়ার্ড দিন" required>
+                    </div>
+                    <div class="form-extra-row">
+                        <label><input type="checkbox" id="rememberMe"> মনে রাখুন</label>
+                        <a href="#" id="forgotPasswordLink">পাসওয়ার্ড ভুলে গেছেন?</a>
+                    </div>
+                    <button type="submit" class="btn-auth-submit" id="loginSubmitBtn">লগইন করুন</button>
+                </form>
+                <div class="auth-footer">
+                    অ্যাকাউন্ট নেই? <a href="#" id="registerLink">রেজিস্টার করুন</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--   DASHBOARD                                                  -->
+    <!-- ============================================================ -->
+    <div class="dash-fullscreen" id="dashboardFullscreen">
+        <div class="dashboard" id="dashboardRoot">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="menu-icon" id="sidebarToggle" aria-label="Toggle sidebar">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <div class="dash-brand-logo">
+                        <img src="https://res.cloudinary.com/s12kj0jt/image/upload/f_auto,q_auto/Untitled_Design" alt="MeghNin">
+                    </div>
+                    <span class="dash-brand-name" id="brandName">MeghNin</span>
+                </div>
+                <div class="header-right">
+                    <div class="header-chip" id="userPlanChip">
+                        <i class="fas fa-crown"></i> <span id="userPlanLabel">ফ্রি</span>
+                    </div>
+                    <div class="avatar" id="userAvatar">ম</div>
+                </div>
+            </header>
+
+            <div class="sidebar-overlay" id="sidebarOverlay"></div>
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-section-label">প্রধান</div>
+                <button class="sidebar-item active" data-view="dashboard"><i class="fas fa-home"></i> ড্যাশবোর্ড</button>
+                <button class="sidebar-item" data-view="publish"><i class="fas fa-rocket"></i> পাবলিশ করুন</button>
+                <button class="sidebar-item" data-view="my"><i class="fas fa-layer-group"></i> আমার ওয়েবসাইট</button>
+                <button class="sidebar-item" data-view="update"><i class="fas fa-sync-alt"></i> আপডেট</button>
+                <button class="sidebar-item" data-view="delete"><i class="fas fa-trash-alt"></i> ডিলিট</button>
+                <div class="sidebar-section-label">অ্যাকাউন্ট</div>
+                <button class="sidebar-item" data-view="plan"><i class="fas fa-crown"></i> প্ল্যান কিনুন</button>
+                <button class="sidebar-item logout-item" id="dashLogoutBtn"><i class="fas fa-sign-out-alt"></i> লগআউট</button>
+            </aside>
+
+            <div class="dashboard-main">
+                <main class="main-content">
+                    <!-- DASHBOARD HOME -->
+                    <div class="view active" id="view-dashboard">
+                        <div class="dash-hero">
+                            <div class="hero-content">
+                                <div class="hero-chip"><i class="fas fa-bolt"></i> আপনার কন্ট্রোল প্যানেল</div>
+                                <div class="hero-title">স্বাগতম, <span class="accent" id="heroUserName">User</span> 👋</div>
+                                <p class="hero-sub">আপনার সব ওয়েবসাইট এক জায়গা থেকে ম্যানেজ করুন। নতুন সাইট পাবলিশ করুন বা প্ল্যান আপগ্রেড করুন।</p>
+                                <button class="hero-btn" data-view="publish"><i class="fas fa-rocket"></i> এখনই পাবলিশ করুন</button>
+                            </div>
+                        </div>
+                        <div class="stats-row">
+                            <div class="stat-card">
+                                <div class="stat-top">
+                                    <div class="stat-icon teal"><i class="fas fa-globe"></i></div>
+                                </div>
+                                <div class="stat-value" id="statSites">0</div>
+                                <div class="stat-label">মোট ওয়েবসাইট</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-top">
+                                    <div class="stat-icon orange"><i class="fas fa-sync"></i></div>
+                                </div>
+                                <div class="stat-value" id="statUpdates">0</div>
+                                <div class="stat-label">আপডেট পেন্ডিং</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-top">
+                                    <div class="stat-icon purple"><i class="fas fa-crown"></i></div>
+                                </div>
+                                <div class="stat-value" id="statPlan">ফ্রি</div>
+                                <div class="stat-label">বর্তমান প্ল্যান</div>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="quick-action" data-view="publish">
+                                <div class="qa-icon orange"><i class="fas fa-rocket"></i></div>
+                                <div class="qa-text">
+                                    <div class="qa-title">পাবলিশ করুন</div>
+                                    <div class="qa-desc">আপনার সাইট লাইভ করুন এক ক্লিকে</div>
+                                </div>
+                                <div class="qa-arrow"><i class="fas fa-arrow-right"></i></div>
+                            </button>
+                            <button class="quick-action" data-view="plan">
+                                <div class="qa-icon purple"><i class="fas fa-crown"></i></div>
+                                <div class="qa-text">
+                                    <div class="qa-title">প্ল্যান আপগ্রেড</div>
+                                    <div class="qa-desc">আরও ফিচার পেতে প্ল্যান আপগ্রেড করুন</div>
+                                </div>
+                                <div class="qa-arrow"><i class="fas fa-arrow-right"></i></div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PUBLISH CHOICE -->
+                    <div class="view" id="view-publish">
+                        <div class="publish-hero">
+                            <div class="publish-greeting">স্বাগতম, <span class="accent" id="publishUserName">User</span>! 👋</div>
+                            <div class="publish-greeting-sub">আপনি কীভাবে আপনার ওয়েবসাইটটি পাবলিশ করতে চান? নিচের অপশন থেকে বেছে নিন।</div>
+                        </div>
+                        <div class="publish-options">
+                            <div class="publish-card" data-action="free-trial">
+                                <div class="pc-icon free"><i class="fas fa-clock"></i></div>
+                                <h3>একদিনের জন্য সম্পূর্ণ ফ্রিতে পাবলিশ করে টেস্ট করতে চান?</h3>
+                                <p>২৪ ঘণ্টার জন্য আপনার সাইট সম্পূর্ণ ফ্রিতে লাইভ করে টেস্ট করুন। কোনো পেমেন্ট লাগবে না।</p>
+                                <button class="pc-action free-btn" id="freeTrialBtn"><i class="fas fa-play-circle"></i> ফ্রি ট্রায়াল শুরু করুন</button>
+                            </div>
+                            <div class="publish-card pro" data-action="pro-publish">
+                                <div class="pc-icon pro"><i class="fas fa-crown"></i></div>
+                                <h3>প্রফেশনাল ভাবে পাবলিশ করতে চান?</h3>
+                                <p>কাস্টম ডোমেইন, SSL, দ্রুত লোডিং, আনলিমিটেড আপডেট এবং প্রায়োরিটি সাপোর্ট সহ।</p>
+                                <button class="pc-action pro-btn" id="proPublishBtn"><i class="fas fa-rocket"></i> এখনই পাবলিশ করুন</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FREE TRIAL FORM -->
+                    <div class="view" id="view-free-form">
+                        <div class="publish-hero">
+                            <div class="publish-greeting">ফ্রি ট্রায়াল <span class="accent">ফর্ম</span></div>
+                            <div class="publish-greeting-sub">আপনার ওয়েবসাইটের তথ্য দিন এবং লাইভ প্রিভিউতে দেখুন</div>
+                        </div>
+                        <div class="form-card">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="userName">আপনার নাম <span class="req">*</span></label>
+                                    <input type="text" id="userName" placeholder="যেমন: রহিম উদ্দিন">
+                                </div>
+                                <div class="form-group">
+                                    <label for="siteName">আপনার ওয়েবসাইটের নাম <span class="req">*</span></label>
+                                    <div class="site-name-input-group">
+                                        <input type="text" id="siteName" placeholder="MyAwesomeSite" autocomplete="off" spellcheck="false">
+                                        <span class="site-name-suffix">.meghnin</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="upload-modes">
+                                <button class="upload-mode-btn active" data-mode="code"><i class="fas fa-code"></i> কোড লিখুন</button>
+                                <button class="upload-mode-btn" data-mode="file"><i class="fas fa-file-upload"></i> ফাইল আপলোড</button>
+                            </div>
+                            <div id="editorWrap">
+                                <label style="font-size:13.5px;font-weight:600;color:var(--navy);display:block;margin-bottom:7px;">HTML / CSS / JS কোড পেস্ট করুন</label>
+                                <textarea class="code-editor" id="codeEditor" placeholder="<!DOCTYPE html>
+<html>
+<head><title>My Site</title></head>
+<body><h1>Hello MeghNin!</h1></body>
+</html>"></textarea>
+                            </div>
+                            <div id="fileWrap" style="display:none;">
+                                <div class="file-upload-area" id="fileUploadArea">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <h4>HTML ফাইল আপলোড করুন</h4>
+                                    <p>.html, .htm সাপোর্টেড</p>
+                                    <input type="file" id="fileInput" accept=".html,.htm,text/html" style="display:none;">
+                                    <div id="fileChosen" style="margin-top:8px;color:var(--teal);font-weight:600;display:none;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-top:16px;">
+                                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                                    <h3 style="font-size:15px;font-weight:700;color:var(--navy);"><i class="fas fa-eye" style="color:var(--teal);"></i> লাইভ প্রিভিউ</h3>
+                                </div>
+                                <div class="preview-frame-wrap">
+                                    <div class="preview-browser-bar">
+                                        <span class="preview-dot r"></span>
+                                        <span class="preview-dot y"></span>
+                                        <span class="preview-dot g"></span>
+                                        <div class="preview-url" id="previewUrl">yourname.meghnin</div>
+                                    </div>
+                                    <iframe id="previewFrame" sandbox="allow-scripts allow-same-origin"></iframe>
+                                </div>
+                            </div>
+                            <div class="publish-submit-row">
+                                <button class="btn-secondary" data-view="publish"><i class="fas fa-arrow-left"></i> ফিরে যান</button>
+                                <button class="btn-publish" id="publishSiteBtn"><i class="fas fa-rocket"></i> পাবলিশ করি</button>
+                            </div>
+                            <div class="published-result" id="publishedResult">
+                                <div class="success-icon"><i class="fas fa-check"></i></div>
+                                <h3 style="font-size:22px;font-weight:800;color:var(--navy);margin-bottom:6px;">আপনার ওয়েবসাইট পাবলিশ হয়েছে! 🎉</h3>
+                                <p style="font-size:14px;color:var(--slate);">আপনার সাইট এখন লাইভ। নিচের লিংক থেকে সরাসরি ভিজিট করুন।</p>
+                                <div class="published-link-box">
+                                    <a href="#" target="_blank" id="publishedLink">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        <span id="publishedLinkText">yourname.meghnin</span>
+                                    </a>
+                                    <button class="copy-number-btn" id="copyLinkBtn" style="background:var(--teal);"><i class="fas fa-copy"></i> কপি</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PLAN -->
+                    <div class="view" id="view-plan">
+                        <div class="publish-hero">
+                            <div class="publish-greeting">প্ল্যান <span class="accent">বেছে নাও</span></div>
+                            <div class="publish-greeting-sub">তোমার বাজেট অনুযায়ী সেরা প্ল্যান বেছে নাও</div>
+                        </div>
+                        <div class="pricing-grid" style="max-width:100%;">
+                            <div class="pricing-card" data-plan="starter" data-price="২১" data-title="স্টার্টার">
+                                <div class="selected-check">✓</div>
+                                <h3>স্টার্টার</h3>
+                                <div class="price">৳২১ <span>টাকা</span></div>
+                                <p class="price-desc">২ দিনের জন্য</p>
+                                <ul class="pricing-features">
+                                    <li>১টি ওয়েবসাইট</li>
+                                    <li>২ বার আপডেট</li>
+                                    <li>ধীরগতি ওয়েবসাইট লোড</li>
+                                    <li>100% নিরাপত্তা</li>
+                                </ul>
+                                <button class="btn-pricing plan-select-btn">এখনই কিনুন</button>
+                            </div>
+                            <div class="pricing-card" data-plan="basic" data-price="৪৯" data-title="বেসিক">
+                                <div class="selected-check">✓</div>
+                                <h3>বেসিক</h3>
+                                <div class="price">৳৪৯ <span>টাকা</span></div>
+                                <p class="price-desc">১৫ দিনের জন্য</p>
+                                <ul class="pricing-features">
+                                    <li>২টি ওয়েবসাইট</li>
+                                    <li>৪ বার আপডেট</li>
+                                    <li>মিডিয়াম ওয়েবসাইট লোড</li>
+                                    <li>100% নিরাপত্তা</li>
+                                </ul>
+                                <button class="btn-pricing plan-select-btn">এখনই কিনুন</button>
+                            </div>
+                            <div class="pricing-card featured selected" data-plan="standard" data-price="১৯৯" data-title="স্ট্যান্ডার্ড">
+                                <div class="pop-badge">🔥 জনপ্রিয়</div>
+                                <div class="selected-check">✓</div>
+                                <h3>স্ট্যান্ডার্ড</h3>
+                                <div class="price">৳১৯৯ <span>টাকা</span></div>
+                                <p class="price-desc">১ মাসের জন্য</p>
+                                <ul class="pricing-features">
+                                    <li>৫টি ওয়েবসাইট</li>
+                                    <li>ফাস্ট ওয়েবসাইট লোড</li>
+                                    <li>100% নিরাপত্তা</li>
+                                    <li>আনলিমিটেড আপডেট</li>
+                                </ul>
+                                <button class="btn-pricing plan-select-btn">এখনই কিনুন</button>
+                            </div>
+                            <div class="pricing-card" data-plan="premium" data-price="৩৪৯" data-title="প্রিমিয়াম">
+                                <div class="selected-check">✓</div>
+                                <h3>প্রিমিয়াম</h3>
+                                <div class="price">৳৩৪৯ <span>টাকা</span></div>
+                                <p class="price-desc">৩ মাসের জন্য</p>
+                                <ul class="pricing-features">
+                                    <li>সুপারফাস্ট ওয়েবসাইট লোড</li>
+                                    <li>100% নিরাপত্তা</li>
+                                    <li>আনলিমিটেড আপডেট</li>
+                                    <li>প্রায়োরিটি সাপোর্ট</li>
+                                </ul>
+                                <button class="btn-pricing plan-select-btn">এখনই কিনুন</button>
+                            </div>
+                        </div>
+                        <div style="text-align:center;margin-top:28px;">
+                            <button class="btn-publish" id="goToPaymentBtn">পরবর্তী ধাপ <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- PAYMENT -->
+                    <div class="view" id="view-payment">
+                        <div class="publish-hero">
+                            <div class="publish-greeting">বিকাশ <span class="accent">পেমেন্ট</span></div>
+                            <div class="publish-greeting-sub">নিচের নাম্বারে পেমেন্ট করে ফর্মটি পূরণ করুন</div>
+                        </div>
+                        <div class="form-card">
+                            <div class="payment-method-box">
+                                <img src="https://www.logo.wine/a/logo/BKash/BKash-Icon-Logo.wine.svg" alt="bKash" class="bkash-logo-img" onerror="this.src='https://seeklogo.com/images/B/bkash-logo-F86CADA778-seeklogo.com.png'; this.onerror=null;">
+                                <div>
+                                    <div style="font-size:12px;color:var(--slate);font-weight:600;">বিকাশ পার্সোনাল</div>
+                                    <div class="pm-number" id="bkashNumber">01886803000</div>
+                                    <div style="font-size:12px;color:var(--slate);">সেন্ড মানি করুন এই নাম্বারে</div>
+                                </div>
+                                <button class="copy-number-btn" id="copyBkashBtn"><i class="fas fa-copy"></i> কপি করুন</button>
+                            </div>
+                            <div class="selected-plan-summary">
+                                <div>
+                                    <div style="font-size:12px;color:var(--slate);">নির্বাচিত প্ল্যান</div>
+                                    <div class="sps-value" id="selectedPlanName">স্ট্যান্ডার্ড</div>
+                                </div>
+                                <div class="sps-price" id="selectedPlanPrice">৳১৯৯</div>
+                            </div>
+                            <ul class="payment-steps">
+                                <li><span class="step-num">১</span><span>উপরের <strong>বিকাশ নাম্বারে</strong> সেন্ড মানি করুন</span></li>
+                                <li><span class="step-num">২</span><span>পেমেন্ট শেষে <strong>ট্রানজেকশন আইডি</strong> কপি করুন</span></li>
+                                <li><span class="step-num">৩</span><span>নিচের ফর্মে আপনার তথ্য দিন এবং <strong>সাবমিট</strong> করুন</span></li>
+                            </ul>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="paymentName">আপনার নাম <span class="req">*</span></label>
+                                    <input type="text" id="paymentName" placeholder="যেমন: রহিম উদ্দিন">
+                                </div>
+                                <div class="form-group">
+                                    <label for="paymentMobile">মোবাইল নাম্বার <span class="req">*</span></label>
+                                    <input type="tel" id="paymentMobile" placeholder="017XXXXXXXX" maxlength="11">
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-bottom:20px;">
+                                <label for="paymentTxn">ট্রানজেকশন আইডি <span class="req">*</span></label>
+                                <input type="text" id="paymentTxn" placeholder="TXN8A2B9C7D" style="text-transform:uppercase;">
+                            </div>
+                            <div class="publish-submit-row" style="justify-content:space-between;">
+                                <button class="btn-secondary" data-view="plan"><i class="fas fa-arrow-left"></i> প্ল্যান পরিবর্তন</button>
+                                <button class="btn-publish" id="paymentSubmitBtn"><i class="fas fa-check-circle"></i> সাবমিট করুন</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MY WEBSITES -->
+                    <div class="view" id="view-my">
+                        <div class="clean-header">
+                            <div class="clean-header-icon" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);"><i class="fas fa-layer-group"></i></div>
+                            <div class="clean-header-text">
+                                <h2>আমার ওয়েবসাইট</h2>
+                                <p>আপনার সব ওয়েবসাইটের তালিকা</p>
+                            </div>
+                        </div>
+                        <div id="mySitesList" class="sites-list"></div>
+                        <div class="empty-state" id="mySitesEmpty">
+                            <i class="fas fa-folder-open"></i>
+                            <h3>এখনো কোনো ওয়েবসাইট নেই</h3>
+                            <p>আপনার প্রথম ওয়েবসাইট তৈরি করে শুরু করুন।</p>
+                            <button class="cta-btn" data-view="publish"><i class="fas fa-plus"></i> নতুন ওয়েবসাইট তৈরি করুন</button>
+                        </div>
+                    </div>
+
+                    <!-- UPDATE -->
+                    <div class="view" id="view-update">
+                        <div class="clean-header">
+                            <div class="clean-header-icon" style="background:linear-gradient(135deg,#ea580c,#f97316);"><i class="fas fa-sync-alt"></i></div>
+                            <div class="clean-header-text">
+                                <h2>ওয়েবসাইট আপডেট করুন</h2>
+                                <p>বিদ্যমান ওয়েবসাইটে পরিবর্তন করুন</p>
+                            </div>
+                        </div>
+                        <div class="empty-state">
+                            <i class="fas fa-pen-to-square"></i>
+                            <h3>আপডেট করার জন্য কিছু নেই</h3>
+                            <p>প্রথমে একটি ওয়েবসাইট পাবলিশ করুন।</p>
+                        </div>
+                    </div>
+
+                    <!-- DELETE -->
+                    <div class="view" id="view-delete">
+                        <div class="clean-header">
+                            <div class="clean-header-icon" style="background:linear-gradient(135deg,#dc2626,#ef4444);"><i class="fas fa-trash-alt"></i></div>
+                            <div class="clean-header-text">
+                                <h2>ওয়েবসাইট ডিলিট করুন</h2>
+                                <p>অপ্রয়োজনীয় ওয়েবসাইট মুছে ফেলুন</p>
+                            </div>
+                        </div>
+                        <div class="empty-state">
+                            <i class="fas fa-box-open"></i>
+                            <h3>ডিলিট করার মতো কিছু নেই</h3>
+                            <p>এখন আপনার কোনো ওয়েবসাইট নেই।</p>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="how-fullscreen" id="howFullscreen">
+        <button class="how-close" id="howClose" aria-label="Close">✕</button>
+        <div class="how-vignette"></div>
+        <div class="how-content">
+            <div class="how-heading-wrap">
+                <h1 class="how-heading" id="howHeading"></h1>
+            </div>
+            <p class="how-subheading">৫টি সহজ ধাপে জেনে নিন কিভাবে আপনার ওয়েবসাইট লাইভ হবে</p>
+            <div class="how-stage" id="howStage">
+                <div class="how-step" data-step="0">
+                    <div class="how-step-num">ধাপ ০১ / ০৫</div>
+                    <h2 class="how-step-title" data-text="হোস্টিং প্ল্যান বেছে নিন"></h2>
+                    <p class="how-step-desc" data-text="আপনার প্রয়োজন অনুযায়ী সাশ্রয়ী প্ল্যান বেছে নিন। মাত্র ২১ টাকা থেকে শুরু!"></p>
+                    <ul class="how-step-subpoints">
+                        <li><div class="mini-checkbox" data-check></div><span class="sub-text">৪টি সাশ্রয়ী প্ল্যানের যেকোনো একটি বেছে নিন</span></li>
+                        <li><div class="mini-checkbox" data-check></div><span class="sub-text">প্ল্যান অনুযায়ী ওয়েবসাইট ও আপডেট লিমিট</span></li>
+                        <li><div class="mini-checkbox" data-check></div><span class="sub-text">যেকোনো সময় আপগ্রেড করা যাবে</span></li>
+                    </ul>
+                    <button class="how-gotit-btn" data-next="1">বুঝেছি <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+                </div>
+                <div class="how-step" data-step="1">
+                    <div class="how-step-num">ধাপ ০২ / ০৫</div>
+                    <h2 class="how-step-title" data-text="কোড আপলোড করুন"></h2>
+                    <p class="how-step-desc" data-text="HTML/CSS/JS কোড সরাসরি পেস্ট করুন অথবা ফাইল আপলোড করুন।"></p>
+                    <ul class="how-step-subpoints">
+                        <li><div class="mini-checkbox" data-check></div><span class="sub-text">সরাসরি কোড এডিটর ব্যবহার করুন</span></li>
+                        <li><div class="mini-checkbox" data-check></div><span class="sub-text">.html ফাইল ড্র্যাগ অ্যান্ড ড্রপ</span></li>
+                        <li><div class="mini-checkbox" data-check></div><span class="sub-text">লাইভ প্রিভিউ দেখুন</span></li>
+                    </ul>
+                    <button class="how-gotit-btn" data-next="2">বুঝেছি <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+                </div>
+                <div class="how-step" data-step="2">
+                    <div class="how-step-num">ধাপ ০৩ / ০৫</div>
+                    <h2 class="how-step-title" data-text="ওয়েবসাইটের নাম দিন"></h2>
+                    <p class="how-step-desc" data-text="আপনার পছন্দের নাম দিয়ে yourname.meghnin সাবডোমেইন পান।"></p>
+                    <ul class="how-step-subpoints">
+                        <li><div class="mini-checkbox" data-check></div><span class="sub-text">ফ্রি .meghnin সাবডোমেইন</span></li>
+                        <li><div class="mini-checkbox" data-check></div><span class="sub-text">কাস্টম ডোমেইন কানেক্ট করুন</span></li>
+                        <li><div class="mini-checkbox" data-check></div><span class="sub-text">SSL সার্টিফিকেট সম্পূর্ণ ফ্রি</span></li>
+                    </ul>
+                    <button class="how-gotit-btn" data-next="3">বুঝেছি <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+                </div>
+                <div class="how-step" data-step="3">
+                    <div class="how-step-num">ধাপ ০৪ / ০৫</div>
+                    <h2 class="how-step-title" data-text="সহজে পেমেন্ট করুন"></h2>
+                    <p class="how-step-desc" data-text="বিকাশ, নগদ বা রকেট — যেকোনো মাধ্যমে নিরাপদে পেমেন্ট করুন।"></p>
+                    <ul class="how-step-subpoints">
+                        <li><div class="mini-checkbox" data-check></div><span class="sub-text">বিকাশ / নগদ / রকেট সাপোর্ট</span></li>
+                        <li><div class="mini-checkbox" data-check></div><span class="sub-text">পেমেন্ট কনফার্মেশন সাথে সাথে</span></li>
+                        <li><div class="mini-checkbox" data-check></div><span class="sub-text">১০০% নিরাপদ লেনদেন</span></li>
+                    </ul>
+                    <button class="how-gotit-btn" data-next="4">বুঝেছি <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+                </div>
+                <div class="how-step" data-step="4">
+                    <div class="how-step-num">ধাপ ০৫ / ০৫</div>
+                    <h2 class="how-step-title" data-text="আপনার ওয়েবসাইট লাইভ!"></h2>
+                    <p class="how-step-desc" data-text="মাত্র ২৪ ঘন্টার মধ্যে আপনার ওয়েবসাইট সম্পূর্ণ লাইভ ও ইন্টারনেটে দৃশ্যমান হবে।"></p>
+                    <ul class="how-step-subpoints">
+                        <li><div class="mini-checkbox" data-check></div><span class="sub-text">২৪ ঘন্টার মধ্যে পাবলিশ নিশ্চিত</span></li>
+                        <li><div class="mini-checkbox" data-check></div><span class="sub-text">দ্রুত লোড স্পিড ও ১০০% আপটাইম</span></li>
+                        <li><div class="mini-checkbox" data-check></div><span class="sub-text">২৪/৭ সাপোর্ট টিম সবসময় পাশে</span></li>
+                    </ul>
+                    <button class="how-gotit-btn" id="howFinishBtn" data-next="finish">সব বুঝেছি <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+                </div>
+            </div>
+            <div class="how-progress">
+                <div class="how-progress-dot active" data-dot="0"></div>
+                <div class="how-progress-dot" data-dot="1"></div>
+                <div class="how-progress-dot" data-dot="2"></div>
+                <div class="how-progress-dot" data-dot="3"></div>
+                <div class="how-progress-dot" data-dot="4"></div>
+                <span class="how-progress-label" id="howProgressLabel">০১ / ০৫</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRMATION MODAL -->
+    <div class="confirmation-overlay" id="confirmOverlay">
+        <div class="confirmation-box" id="confirmBox">
+            <div class="confirmation-icon"><i class="fas fa-check"></i></div>
+            <h3 id="confirmTitle">সফল হয়েছে!</h3>
+            <p id="confirmMessage">আপনার অনুরোধ সফলভাবে সম্পন্ন হয়েছে।</p>
+            <button class="btn-done" id="confirmDoneBtn">ঠিক আছে</button>
+        </div>
+    </div>
+
+    <!-- Firebase + App Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, get, child, update, push, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAcNP6lvA9hiigmbnDttT3Yi6S7QhCKkfA",
+            authDomain: "web-hosting-62c54.firebaseapp.com",
+            databaseURL: "https://web-hosting-62c54-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "web-hosting-62c54",
+            storageBucket: "web-hosting-62c54.firebasestorage.app",
+            messagingSenderId: "597142645426",
+            appId: "1:597142645426:web:93ca5fc9c8786122ca77ab"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const auth = getAuth(app);
+
+        // Current user state
+        let currentUser = null;
+        let currentUserName = 'User';
+
+        // ============================================================
+        //   CLOUD ANIMATION (Main)
+        // ============================================================
+        function makeCloudTemplates(dpr, count, baseSize) {
+            const templates = [];
+            function createCloudTemplate(index, size) {
+                const off = document.createElement('canvas');
+                const padding = size * 0.6;
+                const canvasSize = Math.ceil((size * 3 + padding * 2) * dpr);
+                off.width = canvasSize;
+                off.height = canvasSize;
+                const octx = off.getContext('2d');
+                octx.clearRect(0, 0, canvasSize, canvasSize);
+                const cx = canvasSize / 2, cy = canvasSize / 2;
+                octx.save();
+                octx.translate(cx, cy);
+                octx.scale(dpr, dpr);
+                const seed = index * 1000 + 1;
+                const random = (function(s) {
+                    return function() { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+                })(seed);
+                const blobs = [];
+                const blobCount = 12 + Math.floor(random() * 6);
+                for (let i = 0; i < blobCount; i++) {
+                    const angle = random() * Math.PI * 2;
+                    const radiusFromCenter = random();
+                    const distance = Math.pow(radiusFromCenter, 0.7) * size * 1.3;
+                    const px = Math.cos(angle) * distance * 1.4;
+                    const py = Math.sin(angle) * distance * 0.7;
+                    const sizeFactor = 1 - radiusFromCenter * 0.6;
+                    const blobRadius = size * (0.45 + random() * 0.35) * sizeFactor;
+                    blobs.push({ x: px, y: py, r: blobRadius, shade: random() * 0.5 + 0.5 });
+                }
+                blobs.sort((a, b) => a.y - b.y);
+                for (const blob of blobs) {
+                    if (blob.y > 0) {
+                        const shadowGradient = octx.createRadialGradient(blob.x, blob.y + blob.r * 0.4, 0, blob.x, blob.y + blob.r * 0.4, blob.r * 1.2);
+                        const shadowAlpha = 0.18 * blob.shade;
+                        shadowGradient.addColorStop(0, `rgba(170, 195, 230, ${shadowAlpha})`);
+                        shadowGradient.addColorStop(1, `rgba(170, 195, 230, 0)`);
+                        octx.fillStyle = shadowGradient;
+                        octx.beginPath();
+                        octx.arc(blob.x, blob.y + blob.r * 0.4, blob.r * 1.2, 0, Math.PI * 2);
+                        octx.fill();
+                    }
+                }
+                for (const blob of blobs) {
+                    const gradient = octx.createRadialGradient(blob.x - blob.r * 0.35, blob.y - blob.r * 0.35, 0, blob.x, blob.y, blob.r);
+                    const brightness = blob.shade;
+                    gradient.addColorStop(0, `rgba(255, 255, 255, ${0.95 * brightness})`);
+                    gradient.addColorStop(0.35, `rgba(255, 255, 255, ${0.92 * brightness})`);
+                    gradient.addColorStop(0.7, `rgba(235, 242, 252, ${0.78 * brightness})`);
+                    gradient.addColorStop(0.9, `rgba(200, 215, 240, ${0.35 * brightness})`);
+                    gradient.addColorStop(1, `rgba(200, 215, 240, 0)`);
+                    octx.fillStyle = gradient;
+                    octx.beginPath();
+                    octx.arc(blob.x, blob.y, blob.r, 0, Math.PI * 2);
+                    octx.fill();
+                }
+                octx.restore();
+                return { canvas: off, size: size, width: canvasSize / dpr, height: canvasSize / dpr };
+            }
+            for (let i = 0; i < count; i++) templates.push(createCloudTemplate(i, baseSize + i * 15));
+            return templates;
+        }
+
+        (function () {
+            const canvas = document.getElementById('cloudCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = window.innerWidth, height = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+            function resizeCanvas() {
+                width = window.innerWidth; height = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                canvas.width = width * dpr; canvas.height = height * dpr;
+                canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const CLOUD_TEMPLATES = makeCloudTemplates(dpr, 3, 40);
+            const PROTECTED_SELECTORS = [
+                'h1','h2','h3','h4','h5','h6','p','span','a','button','label','input','summary','details',
+                '.btn-teal','.btn-outline-teal','.btn-pricing','.btn-auth-submit','.btn-dashboard',
+                '.brand','.nav-links','.nav-actions','.feature-card','.why-card','.pricing-card',
+                '.faq-item','.footer-col','.footer-brand','.hero-code-box','.code-list li',
+                '.hero-badge','.price','.section-title','.section-subtitle','.container','.header-container',
+                '.auth-card','.dashboard-header','.sidebar','.stat-card','.quick-action','.publish-card','.form-card'
+            ].join(',');
+
+            let protectedRects = [], rectsCacheTime = 0;
+            const RECT_CACHE_MS = 300;
+
+            function refreshProtectedRects() {
+                protectedRects = [];
+                document.querySelectorAll(PROTECTED_SELECTORS).forEach(el => {
+                    if (el.offsetWidth === 0 || el.offsetHeight === 0) return;
+                    const r = el.getBoundingClientRect();
+                    protectedRects.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom });
+                });
+                rectsCacheTime = performance.now();
+            }
+            window.addEventListener('load', refreshProtectedRects);
+            window.addEventListener('scroll', () => { if (performance.now() - rectsCacheTime > 100) refreshProtectedRects(); }, { passive: true });
+            window.addEventListener('resize', refreshProtectedRects);
+
+            function isOverProtectedElement(x, y, buffer = 15) {
+                if (performance.now() - rectsCacheTime > RECT_CACHE_MS) refreshProtectedRects();
+                for (const r of protectedRects) {
+                    if (x >= r.left - buffer && x <= r.right + buffer && y >= r.top - buffer && y <= r.bottom + buffer) return true;
+                }
+                return false;
+            }
+            function cloudOverlapsProtected(cx, cy, radius) {
+                if (performance.now() - rectsCacheTime > RECT_CACHE_MS) refreshProtectedRects();
+                for (const r of protectedRects) {
+                    const closestX = Math.max(r.left, Math.min(cx, r.right));
+                    const closestY = Math.max(r.top, Math.min(cy, r.bottom));
+                    const dx = cx - closestX, dy = cy - closestY;
+                    if (dx*dx + dy*dy < (radius + 10)*(radius + 10)) return true;
+                }
+                return false;
+            }
+            function isSafeZone(x, y, buffer = 20) { return !isOverProtectedElement(x, y, buffer); }
+
+            class CloudParticle {
+                constructor(x, y, isBurst = false, isWelcome = false, isTransition = false) {
+                    this.x = x; this.y = y;
+                    this.isBurst = isBurst; this.isWelcome = isWelcome; this.isTransition = isTransition;
+                    this.template = CLOUD_TEMPLATES[Math.floor(Math.random() * CLOUD_TEMPLATES.length)];
+                    this.z = 0.6 + Math.random() * 0.8;
+                    this.baseSize = isBurst ? 1.4 : (isWelcome ? 1.2 : (isTransition ? 1.6 : 0.9));
+                    this.sizeMultiplier = this.baseSize * this.z;
+                    const speed = isBurst ? 1.2 : (isWelcome ? 1.5 : (isTransition ? 1.0 : 0.6));
+                    const angle = Math.random() * Math.PI * 2;
+                    this.vx = Math.cos(angle) * speed * (0.4 + Math.random());
+                    this.vy = Math.sin(angle) * speed * (0.4 + Math.random()) - 0.4;
+                    this.windPhase = Math.random() * Math.PI * 2;
+                    this.life = 1;
+                    this.decay = isBurst ? 0.005 : (isWelcome ? 0.025 : (isTransition ? 0.006 : 0.008));
+                    this.rotation = (Math.random() - 0.5) * 0.3;
+                    this.rotSpeed = (Math.random() - 0.5) * 0.008;
+                    this.growSpeed = 0.002 + Math.random() * 0.002;
+                    this.scale = 1;
+                    this.approxRadius = this.template.size * this.sizeMultiplier * 1.6;
+                }
+                update() {
+                    if (this.isWelcome || this.isTransition) {
+                        this.x += this.vx * 1.5; this.y += this.vy * 1.5;
+                        this.vx *= 0.97; this.vy *= 0.97;
+                    } else {
+                        const t = performance.now() * 0.001;
+                        this.x += this.vx + Math.sin(t * 0.5 + this.windPhase) * 0.02;
+                        this.y += this.vy + Math.cos(t * 0.4 + this.windPhase * 1.3) * 0.015;
+                        this.vx *= 0.985; this.vy *= 0.985;
+                    }
+                    this.rotation += this.rotSpeed;
+                    this.scale += this.growSpeed;
+                    this.life -= this.decay;
+                    return this.life > 0;
+                }
+                draw(ctx) {
+                    const alpha = this.life * 0.9;
+                    if (alpha <= 0.01) return;
+                    if (!this.isWelcome && !this.isTransition) {
+                        if (cloudOverlapsProtected(this.x, this.y, this.approxRadius * this.scale)) return;
+                    }
+                    const tpl = this.template;
+                    const scale = this.sizeMultiplier * this.scale;
+                    const w = tpl.width * scale, h = tpl.height * scale;
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'screen';
+                    ctx.globalAlpha = alpha;
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation);
+                    ctx.drawImage(tpl.canvas, -w/2, -h/2, w, h);
+                    ctx.restore();
+                }
+            }
+
+            const particles = [];
+            const MAX_PARTICLES = 25;
+            window.__mainParticles = particles;
+            window.__mainAddParticle = function(x, y, isBurst, isWelcome, isTransition) {
+                if (!isWelcome && !isTransition && !isSafeZone(x, y, 15)) return;
+                if (particles.length >= MAX_PARTICLES + 15) particles.shift();
+                particles.push(new CloudParticle(x, y, isBurst, isWelcome, isTransition));
+            };
+
+            function addParticle(x, y, isBurst = false, isWelcome = false) {
+                if (!isWelcome && !isSafeZone(x, y, 15)) return;
+                if (particles.length >= MAX_PARTICLES) particles.shift();
+                particles.push(new CloudParticle(x, y, isBurst, isWelcome));
+            }
+
+            function animate() {
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.fillStyle = 'rgba(0,0,0,0.15)';
+                ctx.fillRect(0, 0, width, height);
+                ctx.globalCompositeOperation = 'source-over';
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    if (!p.update()) { particles.splice(i, 1); continue; }
+                    p.draw(ctx);
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+
+            let welcomeActive = false;
+            function startWelcomeAnimation() {
+                welcomeActive = true;
+                const sides = ['top','bottom','left','right'];
+                let totalSpawned = 0;
+                const totalToSpawn = 24;
+                const welcomeSpawner = setInterval(() => {
+                    if (!welcomeActive) { clearInterval(welcomeSpawner); return; }
+                    const side = sides[totalSpawned % sides.length];
+                    let x, y;
+                    const targetX = width/2 + (Math.random()-0.5)*width*0.7;
+                    const targetY = height/2 + (Math.random()-0.5)*height*0.6;
+                    switch(side) {
+                        case 'top': x = Math.random()*width; y = -100; break;
+                        case 'bottom': x = Math.random()*width; y = height+100; break;
+                        case 'left': x = -100; y = Math.random()*height; break;
+                        case 'right': x = width+100; y = Math.random()*height; break;
+                    }
+                    const p = new CloudParticle(x, y, true, true);
+                    p.vx = (targetX - x) * 0.008;
+                    p.vy = (targetY - y) * 0.008;
+                    if (particles.length >= MAX_PARTICLES + 10) particles.shift();
+                    particles.push(p);
+                    totalSpawned++;
+                    if (totalSpawned >= totalToSpawn) clearInterval(welcomeSpawner);
+                }, 75);
+                setTimeout(() => { welcomeActive = false; }, 2000);
+            }
+            window.addEventListener('load', () => setTimeout(startWelcomeAnimation, 100));
+
+            let lastMouseX = null, lastMouseY = null, mouseThrottle = 0;
+            window.addEventListener('mousemove', (e) => {
+                if (welcomeActive || window.__authOpen || window.__howOpen || window.__dashOpen) return;
+                const now = performance.now();
+                if (now - mouseThrottle < 40) return;
+                mouseThrottle = now;
+                const x = e.clientX, y = e.clientY;
+                if (!isSafeZone(x, y, 25)) { lastMouseX = x; lastMouseY = y; return; }
+                if (lastMouseX !== null) {
+                    const dist = Math.hypot(x - lastMouseX, y - lastMouseY);
+                    const count = Math.min(1, Math.max(1, Math.floor(dist / 60)));
+                    for (let i = 0; i < count; i++) addParticle(x + (Math.random()-0.5)*25, y + (Math.random()-0.5)*25, false);
+                } else addParticle(x, y, false);
+                lastMouseX = x; lastMouseY = y;
+            });
+            window.addEventListener('mouseleave', () => { lastMouseX = null; lastMouseY = null; });
+            window.addEventListener('mousedown', (e) => {
+                if (welcomeActive || window.__authOpen || window.__howOpen || window.__dashOpen) return;
+                if (!isSafeZone(e.clientX, e.clientY, 25)) return;
+                for (let j = 0; j < 4; j++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const radius = Math.random() * 45;
+                    addParticle(e.clientX + Math.cos(angle)*radius, e.clientY + Math.sin(angle)*radius, true);
+                }
+            });
+        })();
+
+        // ============================================================
+        //   CLOUD JOURNEY HELPER (used everywhere)
+        // ============================================================
+        window.__cloudJourney = function(callback, totalSpawn = 28) {
+            const width = window.innerWidth, height = window.innerHeight;
+            let spawned = 0;
+            const spawner = setInterval(() => {
+                if (spawned >= totalSpawn) { clearInterval(spawner); return; }
+                const side = Math.floor(Math.random() * 4);
+                let x, y;
+                const targetX = width/2 + (Math.random()-0.5)*width*0.5;
+                const targetY = height/2 + (Math.random()-0.5)*height*0.4;
+                switch(side) {
+                    case 0: x = Math.random()*width; y = -100; break;
+                    case 1: x = Math.random()*width; y = height+100; break;
+                    case 2: x = -100; y = Math.random()*height; break;
+                    case 3: x = width+100; y = Math.random()*height; break;
+                }
+                window.__mainAddParticle(x, y, true, false, true);
+                const p = window.__mainParticles[window.__mainParticles.length - 1];
+                if (p) { p.vx = (targetX - x) * 0.012; p.vy = (targetY - y) * 0.012; }
+                spawned++;
+            }, 45);
+            setTimeout(callback, 1100);
+        };
+
+        // ============================================================
+        //   AUTH + DASHBOARD OPEN/CLOSE
+        // ============================================================
+        const registerFullscreen = document.getElementById('registerFullscreen');
+        const loginFullscreen = document.getElementById('loginFullscreen');
+        const dashboardFullscreen = document.getElementById('dashboardFullscreen');
+        const transitionOverlay = document.getElementById('transitionOverlay');
+
+        let authOpen = false, dashOpen = false;
+
+        function openAuth(target) {
+            if (authOpen || dashOpen) return;
+            window.__authOpen = true;
+            window.__cloudJourney(() => {
+                transitionOverlay.classList.add('active');
+                setTimeout(() => {
+                    if (target === 'register') registerFullscreen.classList.add('active');
+                    else loginFullscreen.classList.add('active');
+                    authOpen = true;
+                    document.body.style.overflow = 'hidden';
+                    setTimeout(() => {
+                        const input = target === 'register' ? document.getElementById('regName') : document.getElementById('loginEmail');
+                        if (input) input.focus();
+                    }, 400);
+                }, 300);
+                setTimeout(() => transitionOverlay.classList.remove('active'), 600);
+            });
+        }
+
+        function closeAuth(callback) {
+            if (!authOpen) { if (callback) callback(); return; }
+            window.__authOpen = false;
+            transitionOverlay.classList.add('active');
+            setTimeout(() => {
+                registerFullscreen.classList.remove('active');
+                loginFullscreen.classList.remove('active');
+                authOpen = false;
+                document.body.style.overflow = '';
+            }, 300);
+            setTimeout(() => {
+                window.__cloudJourney(() => {
+                    transitionOverlay.classList.remove('active');
+                    if (typeof callback === 'function') callback();
+                }, 24);
+            }, 300);
+        }
+
+        function switchAuth(from, to) {
+            transitionOverlay.classList.add('active');
+            setTimeout(() => from.classList.remove('active'), 300);
+            setTimeout(() => {
+                window.__cloudJourney(() => {
+                    to.classList.add('active');
+                    setTimeout(() => {
+                        const input = to === registerFullscreen ? document.getElementById('regName') : document.getElementById('loginEmail');
+                        if (input) input.focus();
+                    }, 400);
+                    setTimeout(() => transitionOverlay.classList.remove('active'), 300);
+                }, 20);
+            }, 300);
+        }
+
+        function openDashboard(userName) {
+            authOpen = false;
+            window.__authOpen = false;
+            window.__dashOpen = true;
+            registerFullscreen.classList.remove('active');
+            loginFullscreen.classList.remove('active');
+
+            currentUserName = userName || 'User';
+            updateDashboardUserUI(currentUserName);
+
+            transitionOverlay.classList.add('active');
+            setTimeout(() => {
+                dashboardFullscreen.classList.add('active');
+                dashOpen = true;
+                document.body.style.overflow = 'hidden';
+                switchView('dashboard');
+            }, 300);
+            setTimeout(() => {
+                window.__cloudJourney(() => transitionOverlay.classList.remove('active'), 28);
+            }, 500);
+        }
+
+        function closeDashboard() {
+            if (!dashOpen) return;
+            window.__dashOpen = false;
+            transitionOverlay.classList.add('active');
+            setTimeout(() => {
+                dashboardFullscreen.classList.remove('active');
+                dashOpen = false;
+                document.body.style.overflow = '';
+            }, 300);
+            setTimeout(() => {
+                window.__cloudJourney(() => transitionOverlay.classList.remove('active'), 24);
+            }, 300);
+        }
+
+        function updateDashboardUserUI(name) {
+            const first = (name || 'U').charAt(0).toUpperCase();
+            document.getElementById('userAvatar').textContent = first;
+            document.getElementById('heroUserName').textContent = name;
+            document.getElementById('publishUserName').textContent = name;
+            document.getElementById('userName').value = name;
+        }
+
+        // Buttons
+        document.getElementById('registerBtn').addEventListener('click', () => openAuth('register'));
+        document.getElementById('heroRegisterBtn').addEventListener('click', () => openAuth('register'));
+        document.getElementById('dashboardBtn').addEventListener('click', () => {
+            if (currentUser) openDashboard(currentUserName);
+            else openAuth('login');
+        });
+        document.getElementById('registerClose').addEventListener('click', () => closeAuth());
+        document.getElementById('loginClose').addEventListener('click', () => closeAuth());
+        document.getElementById('loginLink').addEventListener('click', (e) => { e.preventDefault(); switchAuth(registerFullscreen, loginFullscreen); });
+        document.getElementById('registerLink').addEventListener('click', (e) => { e.preventDefault(); switchAuth(loginFullscreen, registerFullscreen); });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (authOpen) closeAuth();
+                if (window.__howOpen) closeHowItWorks();
+            }
+        });
+
+        // Password strength
+        const pwInput = document.getElementById('regPassword');
+        const pwBar = document.getElementById('pwStrengthBar');
+        const pwHint = document.getElementById('pwHint');
+        pwInput.addEventListener('input', () => {
+            const val = pwInput.value;
+            let score = 0;
+            if (val.length >= 8) score++;
+            if (/[A-Z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
+            if (val.length >= 12) score++;
+            const widths = ['0%','25%','50%','75%','90%','100%'];
+            const colors = ['#e2e8f0','#ef4444','#f59e0b','#eab308','#10b981','#0d9488'];
+            pwBar.style.width = widths[score];
+            pwBar.style.background = colors[score];
+            if (score <= 1) pwHint.textContent = 'দুর্বল পাসওয়ার্ড';
+            else if (score <= 3) pwHint.textContent = 'মাঝারি পাসওয়ার্ড';
+            else pwHint.textContent = 'শক্তিশালী পাসওয়ার্ড ✓';
+        });
+
+        // REGISTER SUBMIT
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const errEl = document.getElementById('regError');
+            const btn = document.getElementById('regSubmitBtn');
+
+            errEl.classList.remove('show');
+            if (!name) { errEl.textContent = 'আপনার নাম লিখুন'; errEl.classList.add('show'); return; }
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEl.textContent = 'সঠিক ইমেইল দিন'; errEl.classList.add('show'); return; }
+            if (!/^01[3-9]\d{8}$/.test(phone)) { errEl.textContent = 'সঠিক বাংলাদেশী মোবাইল নাম্বার দিন (01XXXXXXXXX)'; errEl.classList.add('show'); return; }
+            if (password.length < 8 || !/[0-9]/.test(password) || !/[^A-Za-z0-9]/.test(password)) {
+                errEl.textContent = 'কমপক্ষে ৮ অক্ষর, ১টি সংখ্যা ও ১টি বিশেষ চিহ্ন সহ পাসওয়ার্ড দিন';
+                errEl.classList.add('show'); return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'রেজিস্টার হচ্ছে...';
+
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await updateProfile(cred.user, { displayName: name });
+                await set(ref(db, 'users/' + cred.user.uid), {
+                    name, email, phone,
+                    plan: 'free',
+                    createdAt: Date.now()
+                });
+                currentUser = cred.user;
+                currentUserName = name;
+                openDashboard(name);
+            } catch (err) {
+                let msg = 'রেজিস্টার ব্যর্থ হয়েছে।';
+                if (err.code === 'auth/email-already-in-use') msg = 'এই ইমেইল ইতিমধ্যে ব্যবহৃত হয়েছে। লগইন করুন।';
+                else if (err.code === 'auth/weak-password') msg = 'পাসওয়ার্ড আরও শক্তিশালী দিন।';
+                else if (err.message) msg = err.message;
+                errEl.textContent = msg;
+                errEl.classList.add('show');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'রেজিস্টার করুন';
+            }
+        });
+
+        // LOGIN SUBMIT
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errEl = document.getElementById('loginError');
+            const btn = document.getElementById('loginSubmitBtn');
+
+            errEl.classList.remove('show');
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEl.textContent = 'সঠিক ইমেইল দিন'; errEl.classList.add('show'); return; }
+            if (!password) { errEl.textContent = 'পাসওয়ার্ড দিন'; errEl.classList.add('show'); return; }
+
+            btn.disabled = true;
+            btn.textContent = 'লগইন হচ্ছে...';
+
+            try {
+                const cred = await signInWithEmailAndPassword(auth, email, password);
+                currentUser = cred.user;
+                let name = cred.user.displayName || email.split('@')[0];
+                try {
+                    const snap = await get(child(ref(db), 'users/' + cred.user.uid));
+                    if (snap.exists() && snap.val().name) name = snap.val().name;
+                } catch(_) {}
+                currentUserName = name;
+                openDashboard(name);
+            } catch (err) {
+                let msg = 'লগইন ব্যর্থ হয়েছে।';
+                if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+                    msg = 'ইমেইল বা পাসওয়ার্ড ভুল।';
+                } else if (err.message) msg = err.message;
+                errEl.textContent = msg;
+                errEl.classList.add('show');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'লগইন করুন';
+            }
+        });
+
+        document.getElementById('forgotPasswordLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('পাসওয়ার্ড রিসেট লিংক আপনার ইমেইলে পাঠানো হবে। (এই ফিচার শীঘ্রই আসছে)');
+        });
+
+        // Logout
+        document.getElementById('dashLogoutBtn').addEventListener('click', async () => {
+            try { await signOut(auth); } catch(_) {}
+            currentUser = null;
+            currentUserName = 'User';
+            closeDashboard();
+        });
+
+        // Auth state
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUser = user;
+                let name = user.displayName || user.email?.split('@')[0] || 'User';
+                try {
+                    const snap = await get(child(ref(db), 'users/' + user.uid));
+                    if (snap.exists() && snap.val().name) name = snap.val().name;
+                    if (snap.exists() && snap.val().plan) {
+                        document.getElementById('userPlanLabel').textContent = snap.val().plan === 'free' ? 'ফ্রি' : snap.val().plan;
+                        document.getElementById('statPlan').textContent = snap.val().plan === 'free' ? 'ফ্রি' : snap.val().plan;
+                    }
+                } catch(_) {}
+                currentUserName = name;
+            } else {
+                currentUser = null;
+            }
+        });
+
+        // ============================================================
+        //   SMOOTH NAV + PRICING (landing)
+        // ============================================================
+        document.querySelectorAll('.nav-links a, .footer-col a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (!href || href === '#' || !href.startsWith('#')) return;
+                const target = document.querySelector(href);
+                if (!target) return;
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        document.querySelectorAll('#pricingGrid .pricing-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('.plan-btn')) return;
+                document.querySelectorAll('#pricingGrid .pricing-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+            });
+        });
+        document.querySelectorAll('#pricingGrid .plan-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                document.querySelectorAll('#pricingGrid .pricing-card').forEach(c => c.classList.remove('selected'));
+                btn.closest('.pricing-card').classList.add('selected');
+                document.getElementById('registerBtn').click();
+            });
+        });
+
+        // ============================================================
+        //   DASHBOARD VIEW SWITCHING
+        // ============================================================
+        const allViews = document.querySelectorAll('.view');
+        const sidebarItems = document.querySelectorAll('.sidebar-item[data-view]');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+
+        function openSidebar() { sidebar.classList.add('open'); overlay.classList.add('active'); }
+        function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('active'); }
+        sidebarToggle.addEventListener('click', (e) => { e.stopPropagation(); sidebar.classList.contains('open') ? closeSidebar() : openSidebar(); });
+        overlay.addEventListener('click', closeSidebar);
+
+        function switchView(viewKey) {
+            allViews.forEach(v => v.classList.remove('active'));
+            let target = document.getElementById('view-' + viewKey) || document.getElementById('view-dashboard');
+            target.classList.add('active');
+            sidebarItems.forEach(item => item.classList.toggle('active', item.getAttribute('data-view') === viewKey));
+            closeSidebar();
+            const mainContent = document.querySelector('.main-content');
+            if (mainContent) mainContent.scrollTo({ top: 0, behavior: 'smooth' });
+            if (viewKey === 'my') loadMySites();
+            if (viewKey === 'dashboard') loadUserStats();
+        }
+        window.switchView = switchView;
+
+        sidebarItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.stopPropagation();
+                switchView(this.getAttribute('data-view'));
+            });
+        });
+        document.querySelectorAll('[data-view]').forEach(el => {
+            if (el.classList.contains('sidebar-item')) return;
+            el.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                switchView(el.getAttribute('data-view'));
+            });
+        });
+        document.getElementById('brandName').addEventListener('click', () => switchView('dashboard'));
+
+        // Free trial / Pro
+        document.getElementById('freeTrialBtn').addEventListener('click', (e) => {
+            e.preventDefault(); e.stopPropagation();
+            switchView('free-form');
+        });
+        document.getElementById('proPublishBtn').addEventListener('click', (e) => {
+            e.preventDefault(); e.stopPropagation();
+            showConfirmation({
+                title: 'পেমেন্ট প্রয়োজন',
+                message: 'প্রফেশনাল ভাবে পাবলিশ করার জন্য আপনাকে পেমেন্ট করতে হবে এবং নিজের প্ল্যান চয়েস করতে হবে।',
+                icon: 'fa-crown',
+                warning: true,
+                onDone: () => switchView('plan')
+            });
+        });
+
+        // Code preview
+        const codeEditor = document.getElementById('codeEditor');
+        const previewFrame = document.getElementById('previewFrame');
+        const previewUrl = document.getElementById('previewUrl');
+        const siteNameInput = document.getElementById('siteName');
+        let previewTimer = null;
+
+        function updatePreview(html) {
+            previewFrame.srcdoc = html || '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#94a3b8;font-family:sans-serif;font-size:14px;">এখনো কোনো কোড দেওয়া হয়নি</div>';
+        }
+        updatePreview('');
+        codeEditor.addEventListener('input', () => {
+            clearTimeout(previewTimer);
+            previewTimer = setTimeout(() => updatePreview(codeEditor.value), 250);
+        });
+        siteNameInput.addEventListener('input', () => {
+            const name = siteNameInput.value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+            previewUrl.textContent = (name || 'yourname') + '.meghnin';
+        });
+
+        // Upload modes
+        document.querySelectorAll('.upload-mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.upload-mode-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const mode = btn.getAttribute('data-mode');
+                if (mode === 'code') {
+                    document.getElementById('editorWrap').style.display = 'block';
+                    document.getElementById('fileWrap').style.display = 'none';
+                    updatePreview(codeEditor.value);
+                } else {
+                    document.getElementById('editorWrap').style.display = 'none';
+                    document.getElementById('fileWrap').style.display = 'block';
+                }
+            });
+        });
+
+        const fileInput = document.getElementById('fileInput');
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileChosen = document.getElementById('fileChosen');
+        fileUploadArea.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length) {
+                const file = fileInput.files[0];
+                fileChosen.textContent = '✓ ' + file.name;
+                fileChosen.style.display = 'block';
+                const reader = new FileReader();
+                reader.onload = e => {
+                    codeEditor.value = e.target.result;
+                    updatePreview(e.target.result);
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        // Publish site (Firebase)
+        document.getElementById('publishSiteBtn').addEventListener('click', async () => {
+            const nameRaw = siteNameInput.value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+            const html = codeEditor.value.trim();
+            const btn = document.getElementById('publishSiteBtn');
+
+            if (!nameRaw) {
+                siteNameInput.focus();
+                siteNameInput.closest('.site-name-input-group').style.borderColor = 'var(--red)';
+                setTimeout(() => siteNameInput.closest('.site-name-input-group').style.borderColor = '', 1500);
+                return;
+            }
+            if (!html) {
+                alert('HTML কোড দিন বা ফাইল আপলোড করুন।');
+                return;
+            }
+            if (!currentUser) {
+                alert('লগইন করুন।');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> পাবলিশ হচ্ছে...';
+
+            try {
+                const snap = await get(child(ref(db), 'sites/' + nameRaw));
+                if (snap.exists()) {
+                    alert('দুঃখিত, এই নামটি আগেই নেওয়া হয়েছে। অন্য নাম দিন।');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-rocket"></i> পাবলিশ করি';
+                    return;
+                }
+                await set(ref(db, 'sites/' + nameRaw), {
+                    html: html,
+                    owner: currentUser.uid,
+                    ownerName: currentUserName,
+                    createdAt: Date.now(),
+                    paid: false,
+                    plan: 'free-trial'
+                });
+                const fullLink = nameRaw + '.meghnin';
+                const baseUrl = window.location.href.split('#')[0];
+                const viewLink = baseUrl + '#view?id=' + nameRaw;
+
+                document.getElementById('publishedLink').href = viewLink;
+                document.getElementById('publishedLinkText').textContent = fullLink;
+                previewUrl.textContent = fullLink;
+                document.getElementById('publishedResult').classList.add('show');
+                document.getElementById('publishedResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                loadUserStats();
+            } catch (err) {
+                alert('সমস্যা হয়েছে: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-rocket"></i> পাবলিশ করি';
+            }
+        });
+
+        document.getElementById('copyLinkBtn').addEventListener('click', () => {
+            const text = document.getElementById('publishedLinkText').textContent;
+            const href = document.getElementById('publishedLink').href;
+            navigator.clipboard.writeText(href || ('https://' + text)).then(() => {
+                const btn = document.getElementById('copyLinkBtn');
+                btn.innerHTML = '<i class="fas fa-check"></i> কপি হয়েছে';
+                setTimeout(() => btn.innerHTML = '<i class="fas fa-copy"></i> কপি', 2000);
+            });
+        });
+
+        // Pricing in dashboard
+        document.querySelectorAll('#view-plan .pricing-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                e.stopPropagation();
+                document.querySelectorAll('#view-plan .pricing-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+            });
+        });
+        document.getElementById('goToPaymentBtn').addEventListener('click', () => {
+            const selected = document.querySelector('#view-plan .pricing-card.selected');
+            if (selected) {
+                document.getElementById('selectedPlanName').textContent = selected.getAttribute('data-title');
+                document.getElementById('selectedPlanPrice').textContent = '৳' + selected.getAttribute('data-price');
+            }
+            switchView('payment');
+        });
+
+        document.getElementById('copyBkashBtn').addEventListener('click', () => {
+            const number = document.getElementById('bkashNumber').textContent.trim();
+            navigator.clipboard.writeText(number).then(() => {
+                const btn = document.getElementById('copyBkashBtn');
+                btn.innerHTML = '<i class="fas fa-check"></i> কপি হয়েছে';
+                setTimeout(() => btn.innerHTML = '<i class="fas fa-copy"></i> কপি করুন', 2000);
+            });
+        });
+
+        document.getElementById('paymentSubmitBtn').addEventListener('click', async () => {
+            const name = document.getElementById('paymentName').value.trim();
+            const mobile = document.getElementById('paymentMobile').value.trim();
+            const txn = document.getElementById('paymentTxn').value.trim();
+            let ok = true;
+            [document.getElementById('paymentName'), document.getElementById('paymentMobile'), document.getElementById('paymentTxn')].forEach(inp => {
+                if (!inp.value.trim()) {
+                    inp.style.borderColor = 'var(--red)';
+                    setTimeout(() => inp.style.borderColor = '', 1800);
+                    ok = false;
+                }
+            });
+            if (!ok) return;
+
+            try {
+                if (currentUser) {
+                    await push(ref(db, 'payments/' + currentUser.uid), {
+                        name, mobile, txn,
+                        plan: document.getElementById('selectedPlanName').textContent,
+                        price: document.getElementById('selectedPlanPrice').textContent,
+                        createdAt: Date.now(),
+                        status: 'pending'
+                    });
+                }
+            } catch(_) {}
+
+            showConfirmation({
+                title: 'অর্ডার গৃহীত হয়েছে! 🎉',
+                message: 'আপনার অর্ডারটি আমরা পেয়েছি। কিছুক্ষণের মধ্যে ভেরিফাই করে আপনাকে জানিয়ে দেয়া হবে এবং সম্পূর্ণ ফিচারস আনলক করা হবে।',
+                icon: 'fa-check',
+                warning: false,
+                onDone: () => {
+                    document.getElementById('paymentName').value = '';
+                    document.getElementById('paymentMobile').value = '';
+                    document.getElementById('paymentTxn').value = '';
+                    switchView('dashboard');
+                }
+            });
+        });
+
+        // Load user sites & stats
+        async function loadUserStats() {
+            if (!currentUser) return;
+            try {
+                const snap = await get(ref(db, 'sites'));
+                let count = 0;
+                if (snap.exists()) {
+                    const sites = snap.val();
+                    Object.keys(sites).forEach(k => {
+                        if (sites[k].owner === currentUser.uid) count++;
+                    });
+                }
+                document.getElementById('statSites').textContent = count;
+            } catch(_) {}
+        }
+
+        async function loadMySites() {
+            const list = document.getElementById('mySitesList');
+            const empty = document.getElementById('mySitesEmpty');
+            list.innerHTML = '';
+            if (!currentUser) {
+                empty.style.display = 'flex';
+                return;
+            }
+            try {
+                const snap = await get(ref(db, 'sites'));
+                const items = [];
+                if (snap.exists()) {
+                    const sites = snap.val();
+                    Object.keys(sites).forEach(k => {
+                        if (sites[k].owner === currentUser.uid) {
+                            items.push({ id: k, ...sites[k] });
+                        }
+                    });
+                }
+                if (items.length === 0) {
+                    empty.style.display = 'flex';
+                    return;
+                }
+                empty.style.display = 'none';
+                const baseUrl = window.location.href.split('#')[0];
+                items.sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+                items.forEach(site => {
+                    const div = document.createElement('div');
+                    div.className = 'site-item';
+                    const link = baseUrl + '#view?id=' + site.id;
+                    div.innerHTML = `
+                        <div>
+                            <a href="${link}" target="_blank">${site.id}.meghnin</a>
+                            <div class="site-meta">${site.paid ? '✅ Paid' : '⏳ Free Trial'} · ${new Date(site.createdAt||Date.now()).toLocaleDateString('bn-BD')}</div>
+                        </div>
+                        <a href="${link}" target="_blank" class="btn-secondary" style="padding:8px 16px;font-size:13px;">ভিজিট</a>
+                    `;
+                    list.appendChild(div);
+                });
+            } catch (err) {
+                empty.style.display = 'flex';
+            }
+        }
+
+        // Confirmation modal
+        const confirmOverlay = document.getElementById('confirmOverlay');
+        const confirmBox = document.getElementById('confirmBox');
+        const confirmTitle = document.getElementById('confirmTitle');
+        const confirmMessage = document.getElementById('confirmMessage');
+        const confirmDoneBtn = document.getElementById('confirmDoneBtn');
+        let confirmCallback = null;
+
+        function showConfirmation({ title, message, icon, warning, onDone }) {
+            confirmTitle.textContent = title;
+            confirmMessage.textContent = message;
+            confirmBox.querySelector('.confirmation-icon').innerHTML = '<i class="fas ' + (icon || 'fa-check') + '"></i>';
+            confirmBox.classList.toggle('warning-box', !!warning);
+            confirmCallback = onDone || null;
+            confirmOverlay.classList.add('show');
+        }
+        function hideConfirmation() {
+            confirmOverlay.classList.remove('show');
+            setTimeout(() => {
+                if (confirmCallback) {
+                    const cb = confirmCallback;
+                    confirmCallback = null;
+                    cb();
+                }
+            }, 200);
+        }
+        confirmDoneBtn.addEventListener('click', hideConfirmation);
+        confirmOverlay.addEventListener('click', (e) => { if (e.target === confirmOverlay) hideConfirmation(); });
+
+        // ============================================================
+        //   HOW IT WORKS
+        // ============================================================
+        const howFullscreen = document.getElementById('howFullscreen');
+        const howCloseBtn = document.getElementById('howClose');
+        const howBtn = document.getElementById('howItWorksBtn');
+        const howHeading = document.getElementById('howHeading');
+        const howProgressLabel = document.getElementById('howProgressLabel');
+        const steps = Array.from(document.querySelectorAll('.how-step'));
+        const dots = Array.from(document.querySelectorAll('.how-progress-dot'));
+        let howOpen = false, currentStep = 0, allTimers = [];
+
+        function clearAllTimers() { allTimers.forEach(t => clearTimeout(t)); allTimers = []; }
+        function trackTimer(t) { allTimers.push(t); return t; }
+
+        function typeText(element, text, speed = 45) {
+            return new Promise((resolve) => {
+                element.innerHTML = '';
+                let i = 0;
+                const cursor = document.createElement('span');
+                cursor.className = 'how-cursor';
+                element.appendChild(cursor);
+                function typeNext() {
+                    if (i < text.length) {
+                        const char = document.createElement('span');
+                        char.className = 'typed-char';
+                        char.textContent = text[i];
+                        element.insertBefore(char, cursor);
+                        i++;
+                        trackTimer(setTimeout(typeNext, speed));
+                    } else {
+                        trackTimer(setTimeout(() => { cursor.style.display = 'none'; resolve(); }, 300));
+                    }
+                }
+                typeNext();
+            });
+        }
+        function typeTextNoCursor(element, text, speed = 25) {
+            return new Promise((resolve) => {
+                element.innerHTML = '';
+                let i = 0;
+                function typeNext() {
+                    if (i < text.length) {
+                        const char = document.createElement('span');
+                        char.className = 'typed-char';
+                        char.textContent = text[i];
+                        element.appendChild(char);
+                        i++;
+                        trackTimer(setTimeout(typeNext, speed));
+                    } else resolve();
+                }
+                typeNext();
+            });
+        }
+        function updateProgress() {
+            dots.forEach((dot, idx) => {
+                dot.classList.remove('active', 'completed');
+                if (idx < currentStep) dot.classList.add('completed');
+                else if (idx === currentStep) dot.classList.add('active');
+            });
+            const bn = ['০১','০২','০৩','০৪','০৫'];
+            howProgressLabel.textContent = bn[currentStep] + ' / ০৫';
+        }
+        function setupCheckboxes(step) {
+            const checkboxes = step.querySelectorAll('.mini-checkbox');
+            const gotitBtn = step.querySelector('.how-gotit-btn');
+            const subpointItems = step.querySelectorAll('.how-step-subpoints li');
+            checkboxes.forEach(cb => cb.classList.remove('checked'));
+            if (gotitBtn) gotitBtn.classList.remove('revealed');
+            subpointItems.forEach((li, idx) => {
+                li.style.opacity = '0';
+                li.style.animation = 'none';
+                trackTimer(setTimeout(() => {
+                    li.style.opacity = '1';
+                    li.style.animation = 'subPointFade 0.6s ease forwards';
+                }, idx * 250 + 100));
+            });
+            checkboxes.forEach(cb => {
+                cb.onclick = function() {
+                    cb.classList.toggle('checked');
+                    const allChecked = Array.from(checkboxes).every(c => c.classList.contains('checked'));
+                    if (allChecked && gotitBtn) gotitBtn.classList.add('revealed');
+                    else if (gotitBtn) gotitBtn.classList.remove('revealed');
+                };
+            });
+        }
+        function showStep(index) {
+            steps.forEach((step, idx) => {
+                step.classList.remove('active', 'exiting');
+                if (idx === index) step.classList.add('active');
+                else if (idx < index) step.classList.add('exiting');
+            });
+            currentStep = index;
+            updateProgress();
+            const step = steps[index];
+            const titleEl = step.querySelector('.how-step-title');
+            const descEl = step.querySelector('.how-step-desc');
+            const titleText = titleEl.getAttribute('data-text') || '';
+            const descText = descEl.getAttribute('data-text') || '';
+            titleEl.innerHTML = '';
+            descEl.innerHTML = '';
+            setupCheckboxes(step);
+            trackTimer(setTimeout(() => {
+                typeText(titleEl, titleText, 50).then(() => {
+                    trackTimer(setTimeout(() => typeTextNoCursor(descEl, descText, 18), 250));
+                });
+            }, 400));
+        }
+        function openHowItWorks() {
+            if (howOpen) return;
+            window.__howOpen = true;
+            window.__cloudJourney(() => {
+                transitionOverlay.classList.add('active');
+                setTimeout(() => {
+                    howFullscreen.classList.add('active');
+                    howOpen = true;
+                    document.body.style.overflow = 'hidden';
+                    clearAllTimers();
+                    currentStep = 0;
+                    steps.forEach(s => s.classList.remove('active', 'exiting'));
+                    howHeading.innerHTML = '';
+                    trackTimer(setTimeout(() => {
+                        typeText(howHeading, 'চলুন দেখে নিই MeghNin কিভাবে কাজ করে', 55).then(() => {
+                            trackTimer(setTimeout(() => showStep(0), 500));
+                        });
+                    }, 400));
+                }, 300);
+                setTimeout(() => transitionOverlay.classList.remove('active'), 600);
+            });
+        }
+        function closeHowItWorks() {
+            if (!howOpen) return;
+            window.__howOpen = false;
+            clearAllTimers();
+            transitionOverlay.classList.add('active');
+            setTimeout(() => {
+                howFullscreen.classList.remove('active');
+                howOpen = false;
+                document.body.style.overflow = '';
+            }, 300);
+            setTimeout(() => {
+                window.__cloudJourney(() => transitionOverlay.classList.remove('active'), 24);
+            }, 300);
+        }
+        if (howBtn) howBtn.addEventListener('click', openHowItWorks);
+        if (howCloseBtn) howCloseBtn.addEventListener('click', closeHowItWorks);
+        steps.forEach((step, idx) => {
+            const btn = step.querySelector('.how-gotit-btn');
+            if (btn) {
+                btn.addEventListener('click', () => {
+                    if (btn.id === 'howFinishBtn') closeHowItWorks();
+                    else {
+                        const nextIdx = idx + 1;
+                        if (nextIdx < steps.length) { clearAllTimers(); showStep(nextIdx); }
+                    }
+                });
+            }
+        });
+
+        // Simple viewer for #view?id=
+        function handleViewerHash() {
+            const hash = window.location.hash || '';
+            if (hash.startsWith('#view')) {
+                const params = new URLSearchParams(hash.split('?')[1] || '');
+                const siteId = params.get('id');
+                if (siteId) {
+                    get(child(ref(db), 'sites/' + siteId)).then(snap => {
+                        if (snap.exists()) {
+                            const data = snap.val();
+                            document.open();
+                            document.write(data.html);
+                            document.close();
+                        } else {
+                            alert('সাইট পাওয়া যায়নি।');
+                        }
+                    }).catch(() => alert('লোড ব্যর্থ।'));
+                }
+            }
+        }
+        window.addEventListener('hashchange', handleViewerHash);
+        window.addEventListener('load', handleViewerHash);
+
+        console.log('MeghNin Final — Fully integrated with Firebase + Cloud Journey 🌤️');
+    </script>
+</body>
+</html>
